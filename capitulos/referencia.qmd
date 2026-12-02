@@ -1,0 +1,136 @@
+# Referência rápida de C++ {#sec-referencia}
+
+## Estrutura de um programa
+
+```cpp
+#include <iostream>	// entrada e saida
+#include <cmath>	// funcoes matematicas
+#include <vector>	// vetores
+#include <fstream>	// arquivos
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	// comandos
+
+	return 0;
+}
+```
+
+## Tipos de dados
+
+| Tipo | Uso | Exemplo |
+|---|---|---|
+| `int` | inteiros | `int idade = 17;` |
+| `float` | reais | `float nota = 7.5;` |
+| `double` | reais com mais precisão | `double fat = 1;` |
+| `char` | um caractere | `char rh = '+';` |
+| `string` | palavra/texto | `string nome = "Ana";` |
+| `vector <tipo>` | vetor | `vector <float> V(5);` |
+
+## Entrada e saída
+
+```cpp
+cin >> x;			// le uma palavra/numero
+getline(cin, linha);		// le uma linha inteira
+cout << "x = " << x << endl;	// imprime e pula linha
+```
+
+## Operadores
+
+| Aritméticos | Relacionais | Lógicos |
+|---|---|---|
+| `+` `-` `*` `/` | `>` `>=` `<` `<=` | `&&` (E) |
+| `%` (resto, inteiros) | `==` (igual) `!=` (diferente) | `\|\|` (OU) |
+| `i++` `i--` | | `!` (NÃO) |
+
+## Seleção
+
+```cpp
+if (condicao)
+{
+	...
+}
+else if (outra_condicao)
+{
+	...
+}
+else
+{
+	...
+}
+```
+
+## Repetição
+
+```cpp
+while (condicao)
+{
+	...
+}
+
+for (i = 0; i < N; i++)
+{
+	...
+}
+```
+
+## Vetores
+
+```cpp
+vector <float> V(N);	// N posicoes: V[0] ... V[N-1]
+V.size();		// numero de elementos
+V.resize(M);		// muda o tamanho para M
+V.push_back(x);		// insere x no final
+V.pop_back();		// remove o ultimo
+V.clear();		// esvazia
+```
+
+## Funções e procedimentos
+
+```cpp
+float SOMA(float A, float B) {		// funcao: retorna um valor
+	return A + B;
+}
+
+void IMPRIME(vector <float> A) {	// procedimento: nao retorna
+	for (int i = 0; i < A.size(); i++)
+		cout << A[i] << endl;
+}
+
+void ZERA(vector <float> &A) {		// & : altera a variavel original
+	for (int i = 0; i < A.size(); i++)
+		A[i] = 0;
+}
+```
+
+## Arquivos
+
+```cpp
+ofstream saida;
+saida.open("saida.txt");		// ou ("saida.txt", ios::app)
+if (saida) {
+	saida << x << endl;
+	saida.close();
+}
+
+ifstream entrada;
+entrada.open("dados.txt");
+if (entrada) {
+	entrada >> nome >> nota;
+	entrada.close();
+}
+```
+
+## Erros comuns
+
+| Erro | Correção |
+|---|---|
+| Esquecer o `;` no fim da linha | Todo comando termina com `;` |
+| `if (x = 5)` | Comparação é `==`: `if (x == 5)` |
+| `7 / 2` resulta em `3` | Use `float` ou `7.0 / 2` |
+| `%` com `float` | `%` só funciona com `int` |
+| `25,4` | Separador decimal é ponto: `25.4` |
+| Acessar `V[5]` em vetor de tamanho 5 | Índices vão de 0 a 4 |
+| Esquecer `#include` | `sqrt` → `<cmath>`, `vector` → `<vector>`, arquivos → `<fstream>` |
+| Laço `while` que nunca termina | Atualize a variável da condição dentro do laço |

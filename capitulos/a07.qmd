@@ -1,0 +1,187 @@
+# Introdução ao compilador Dev-C++
+
+::: {.callout-note title="Nesta aula"}
+- Linguagem de programação;
+- Dev-C++;
+- Estrutura de um programa em C++.
+:::
+
+## Do fluxograma ao programa
+
+Até aqui estudamos a estrutura de algoritmos em fluxogramas, sem nos preocupar
+em **resolver** os problemas. No nosso curso, quem resolve os problemas é o
+**computador**. Nosso trabalho, como programadores, é transcrever o algoritmo
+para uma **linguagem estruturada** que o computador consiga entender.
+
+Pense em um aplicativo de calculadora:
+
+1. O usuário envia ao aplicativo as entradas (números e operações);
+2. O aplicativo traduz esses dados para a **linguagem de máquina** (binária) e
+   os envia à CPU;
+3. O hardware (CPU, memórias, ULA) resolve o problema e devolve o resultado em
+   binário;
+4. O aplicativo traduz o resultado para uma linguagem que o usuário entende e o
+   exibe na tela.
+
+E quando precisamos de um software para resolver um problema **específico**,
+como transformar polegadas em milímetros? Precisamos desenvolver um programa
+capaz de:
+
+1. **Receber** as informações do usuário → comando de **leitura**;
+2. **Realizar** operações matemáticas e lógicas;
+3. **Exibir** o resultado → comando de **impressão**.
+
+## Linguagens de programação e compiladores
+
+Como o computador só entende código binário, programar diretamente em binário
+seria difícil e caro. A solução foi criar **linguagens de programação**, nas
+quais o desenvolvedor escreve as instruções de forma padronizada. Exemplos:
+Python, Java, C++, JavaScript.
+
+**Compiladores** são programas que traduzem um **código-fonte** escrito em uma
+linguagem de alto nível para **linguagem de máquina**, que pode ser executada
+pelo hardware.
+
+```{mermaid}
+flowchart LR
+  A["Código-fonte<br/>(C++)"] --> B["Compilador"] --> C["Programa executável<br/>(linguagem de máquina)"]
+```
+
+## Dev-C++
+
+O **Dev-C++** é um ambiente de desenvolvimento integrado (IDE) gratuito e de
+código aberto para C e C++. Ele facilita a escrita, a compilação e a execução
+de programas.
+
+- Download: <https://sourceforge.net/projects/orwelldevcpp/>
+
+::: {.callout-tip}
+Antes de começar, crie uma **pasta na área de trabalho** onde seus projetos
+serão salvos.
+:::
+
+### Criando um projeto
+
+1. **Arquivo** → **Novo** → **Projeto**;
+2. Escolha **Console Application** e **Projeto C++**;
+3. Dê um nome ao projeto e clique em **Ok**;
+4. Escolha a pasta criada e clique em **Salvar**.
+
+O Dev-C++ abre automaticamente o arquivo `main.cpp` com os comandos iniciais:
+
+```cpp
+#include <iostream>
+
+/* run this program using the console pauser or add your own getch,
+   system("pause") or input loop */
+
+int main(int argc, char** argv) {
+	return 0;
+}
+```
+
+## Estrutura de um programa em C++
+
+`#include <iostream>`
+: inclui uma **biblioteca**. Bibliotecas são arquivos que acompanham o
+  compilador e contêm funções prontas que podem ser usadas nos programas. A
+  `iostream` (*input/output stream*, fluxo de entrada e saída) dá suporte à
+  entrada e saída de dados.
+
+`/* ... */` e `// ...`
+: **comentários**. `/* */` delimita um trecho de comentário; `//` comenta até o
+  fim da linha. Comentários não têm efeito na execução do programa.
+
+`using namespace std;`
+: indica que usaremos o formato **padrão** (*standard*) das bibliotecas,
+  evitando conflitos de nomes. Sem essa linha, seria preciso escrever
+  `std::cout`, `std::cin` etc.
+
+`int main(int argc, char** argv) { ... }`
+: define o **programa principal**. Entre as chaves `{ }` ficam os comandos que
+  resolvem o problema.
+
+`return 0;`
+: finaliza o programa, informando ao sistema que ele terminou sem erros.
+
+### Declaração de variáveis
+
+O problema "transformar polegadas em milímetros" tem uma variável de entrada
+(`pol`) e uma de saída (`mm`). Elas são declaradas com:
+
+```cpp
+float pol, mm;
+```
+
+Essa linha reserva **espaços de memória** para as variáveis `pol` e `mm`. O tipo
+`float` indica que as variáveis são **reais** (pertencem ao conjunto dos
+números reais): `-1000`, `-521.20`, `0`, `99.85`, `150`.
+
+::: {.callout-warning}
+Em C++ o separador decimal é o **ponto**: escreva `25.40`, e não `25,40`.
+:::
+
+## Compilando e executando
+
+O usuário quer apenas executar o aplicativo e obter a resposta. Para criar esse
+aplicativo, o desenvolvedor precisa **compilar** o programa (**F9**).
+
+- Se todos os comandos forem reconhecidos e respeitarem a **sintaxe** da
+  linguagem, o compilador gera um **programa executável** (`.exe`);
+- Se algum comando não for reconhecido ou tiver a sintaxe errada, o compilador
+  **não** gera o executável e mostra uma mensagem indicando onde está o erro.
+
+Depois de compilado, o programa pode ser executado pelo Dev-C++ (**F10**, ou
+**F11** para compilar e executar) ou clicando no executável na pasta do
+projeto.
+
+## Programa completo: polegadas para milímetros
+
+Escrever apenas a operação `mm = 25.40*pol;` não basta: o programa precisa
+**interagir** com o usuário — ler a entrada e mostrar a saída.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"pol"/]
+  B --> C["mm ← 25,40*pol"]
+  C --> D[\"mm"\]
+  D --> E([Fim])
+```
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float pol, mm;		// declaracao de variaveis
+
+	/* Interacao para receber dados do usuario */
+	cout << "Digite o comprimento em polegadas: ";
+	cin >> pol;
+
+	mm = 25.40*pol;		// Operacao
+
+	/* Interacao para imprimir o resultado para o usuario */
+	cout << "Comprimento em milimetros: ";
+	cout << mm << endl;
+
+	system("Pause");
+	return 0;
+}
+```
+
+::: {.callout-note title="Sobre o system(\"Pause\")"}
+`system("Pause")` mantém a janela do console aberta até que uma tecla seja
+pressionada. Ele funciona apenas no **Windows**. Em outros compiladores pode
+ser necessário incluir `#include <cstdlib>`; em compiladores on-line, simplesmente
+remova essa linha.
+:::
+
+## Para treinar
+
+1. Crie um projeto no Dev-C++, digite o programa acima, compile e execute.
+2. Apague o `;` do fim de uma linha e compile novamente. Que mensagem o
+   compilador mostra?
+3. Modifique o programa para converter **pés** em **metros** (1 pé = 0,3048 m).

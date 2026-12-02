@@ -1,0 +1,217 @@
+# Estruturas de seleção II
+
+::: {.callout-note title="Nesta aula"}
+- Estruturas de seleção **aninhadas** em C++.
+:::
+
+## Seleção aninhada
+
+Quando há mais de uma condição a ser testada, pode-se colocar uma estrutura
+`if`–`else` **dentro** de outra:
+
+```{mermaid}
+flowchart TD
+  T1{condicao1} -- V --> T2{condicao2}
+  T1 -- F --> B3["Bloco de comandos 3"]
+  T2 -- V --> B1["Bloco de comandos 1"]
+  T2 -- F --> B2["Bloco de comandos 2"]
+```
+
+```cpp
+if (condicao1)
+{
+	if (condicao2)
+	{
+		// Bloco de comandos 1
+	}
+	else
+	{
+		// Bloco de comandos 2
+	}
+}
+else
+{
+	// Bloco de comandos 3
+}
+```
+
+## Exemplo: aprovação por nota e frequência
+
+Em determinada disciplina, o aluno precisa de **média maior ou igual a 6** e
+**frequência de pelo menos 75%** para ser aprovado. Faça um programa que lê a
+frequência (F) e as quatro notas (N1, N2, N3, N4), calcula a média (M),
+determina o conceito (C) e apresenta M e C.
+
+| Variáveis de entrada | Variáveis de saída |
+|---|---|
+| F — frequência nas aulas | M — média das notas |
+| N1, N2, N3, N4 — notas do aluno | C — conceito (depende de F e M) |
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"F, N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D{"F >= 75"}
+  D -- V --> E{"M >= 6"}
+  D -- F --> R1["C ← reprovado"]
+  E -- V --> AP["C ← aprovado"]
+  E -- F --> R2["C ← reprovado"]
+  AP --> J((" "))
+  R2 --> J
+  R1 --> J
+  J --> S[\"M, C"\]
+  S --> Z([Fim])
+```
+
+**Complete o programa**:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	// Declare as variaveis
+	__________________________
+	__________________________
+
+	// Leitura das variaveis de entrada
+	cout << "Digite a frequencia do aluno: ";
+	cin >> ____;
+
+	_____ << "Digite a nota 1 do aluno: ";
+	____________
+
+	_____ << "Digite a nota 2 do aluno: ";
+	____________
+
+	_____ << "Digite a nota 3 do aluno: ";
+	____________
+
+	_____ << "Digite a nota 4 do aluno: ";
+	____________
+
+	// Calculo da media aritmetica
+	__________________;
+
+	______ (_______)
+	{
+		______ (______)
+		{
+			____________;
+		}
+		______
+		{
+			____________;
+		}
+	}
+	______
+	{
+		____________;
+	}
+
+	______ << "Media do aluno = " << ______ << endl;
+	______ << "Conceito do aluno = " << ______ << endl;
+
+	return 0;
+}
+```
+
+::: {.callout-caution collapse="true" title="Ver uma solução"}
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float F, N1, N2, N3, N4, M;
+	string C;
+
+	cout << "Digite a frequencia do aluno: ";
+	cin >> F;
+	cout << "Digite a nota 1 do aluno: ";
+	cin >> N1;
+	cout << "Digite a nota 2 do aluno: ";
+	cin >> N2;
+	cout << "Digite a nota 3 do aluno: ";
+	cin >> N3;
+	cout << "Digite a nota 4 do aluno: ";
+	cin >> N4;
+
+	M = (N1 + N2 + N3 + N4)/4;
+
+	if (F >= 75)
+	{
+		if (M >= 6)
+		{
+			C = "aprovado";
+		}
+		else
+		{
+			C = "reprovado";
+		}
+	}
+	else
+	{
+		C = "reprovado";
+	}
+
+	cout << "Media do aluno = " << M << endl;
+	cout << "Conceito do aluno = " << C << endl;
+
+	return 0;
+}
+```
+:::
+
+::: {.callout-tip title="Indentação"}
+Use a tecla **Tab** para deslocar os blocos internos para a direita. O
+compilador não exige isso, mas a indentação deixa claro qual `else` pertence a
+qual `if`.
+:::
+
+### `else if`: várias faixas de valores
+
+Quando é preciso escolher entre **mais de dois** caminhos, é comum encadear
+`else if`:
+
+```cpp
+if (nota >= 9)
+{
+	conceito = "A";
+}
+else if (nota >= 7)
+{
+	conceito = "B";
+}
+else if (nota >= 5)
+{
+	conceito = "C";
+}
+else
+{
+	conceito = "D";
+}
+```
+
+## Atividade proposta
+
+Após comprar um carro 0 km, o proprietário deve fazer a manutenção preventiva
+após rodar 10.000 km **ou** após 6 meses da compra. Faça um programa que leia a
+quilometragem do veículo (Q) e o tempo decorrido após a compra, em meses (T). A
+variável M deve receber as palavras `"sim"` ou `"nao"`, indicando a necessidade
+de manutenção. Use estruturas de seleção **aninhadas**.
+
+| Variáveis de entrada | Variável de saída |
+|---|---|
+| Q — quilometragem do veículo | M — status quanto à manutenção |
+| T — tempo decorrido em meses | |
+
+## Para treinar
+
+1. Leia três números e imprima o maior deles.
+2. Leia a velocidade média de um veículo e imprima os pontos na CNH, conforme
+   a tabela da atividade da [Aula 6](a06.qmd), usando `if`–`else` aninhados ou
+   `else if`.

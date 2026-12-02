@@ -1,0 +1,190 @@
+# Estruturas de seleção I
+
+::: {.callout-note title="Nesta aula"}
+- Comando `if`–`else`;
+- Operadores relacionais em C++.
+:::
+
+## Revisão: fluxograma com decisão
+
+Um fluxograma com decisão escolhe um entre dois caminhos a partir de um teste,
+cujo resultado é Verdadeiro ou Falso.
+
+**Exemplo**: calcule a média (M) de quatro notas e determine o conceito (C):
+se `M >= 6`, `C ← aprovado`; caso contrário, `C ← reprovado`.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D{"M >= 6"}
+  D -- V --> E["C ← aprovado"]
+  D -- F --> F["C ← reprovado"]
+  E --> G((" "))
+  F --> G
+  G --> H[\"M, C"\]
+  H --> I([Fim])
+```
+
+## A estrutura `if`–`else`
+
+Em C++, a seleção é implementada pela estrutura `if`–`else`:
+
+```{mermaid}
+flowchart TD
+  T{condicao} -- V --> B1["bloco de comandos 1"]
+  T -- F --> B2["bloco de comandos 2"]
+```
+
+```cpp
+if (condicao)
+{
+	// bloco de comandos 1: executado se a condicao for verdadeira
+}
+else
+{
+	// bloco de comandos 2: executado se a condicao for falsa
+}
+```
+
+A **condição** é uma expressão lógica, cujo resultado é verdadeiro ou falso.
+Depois de executar um dos blocos, o programa segue seu fluxo normal.
+
+O `else` é opcional: se não houver nada a fazer quando a condição for falsa,
+basta usar o `if`.
+
+## Programa: conceito do aluno
+
+::: {.callout-note}
+A variável `C` vai receber as palavras `"aprovado"` ou `"reprovado"`, por isso
+deve ser declarada como `string`. As palavras devem estar entre **aspas
+duplas**.
+:::
+
+**Complete o programa** a partir do fluxograma:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	// Declare as variaveis
+
+
+	// Leitura das variaveis de entrada
+	cout << "Digite a nota 1 do aluno: ";
+	____________
+
+	cout << "Digite a nota 2 do aluno: ";
+	____________
+
+	_____ << "Digite a nota 3 do aluno: ";
+	____________
+
+	_____ << "Digite a nota 4 do aluno: ";
+	____________
+
+	// Calculo da media aritmetica
+	________________________
+
+	_____ (________)
+	{
+		_________________
+	}
+	_____
+	{
+		_________________
+	}
+
+	_____ << "Media do aluno = " << ____ << endl;
+	_____ << "Conceito do aluno = " << ____ << endl;
+
+	return 0;
+}
+```
+
+::: {.callout-caution collapse="true" title="Ver uma solução"}
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float N1, N2, N3, N4, M;
+	string C;
+
+	cout << "Digite a nota 1 do aluno: ";
+	cin >> N1;
+	cout << "Digite a nota 2 do aluno: ";
+	cin >> N2;
+	cout << "Digite a nota 3 do aluno: ";
+	cin >> N3;
+	cout << "Digite a nota 4 do aluno: ";
+	cin >> N4;
+
+	M = (N1 + N2 + N3 + N4)/4;
+
+	if (M >= 6)
+	{
+		C = "aprovado";
+	}
+	else
+	{
+		C = "reprovado";
+	}
+
+	cout << "Media do aluno = " << M << endl;
+	cout << "Conceito do aluno = " << C << endl;
+
+	return 0;
+}
+```
+:::
+
+## Operadores relacionais em C++
+
+| Operador | Ação | Fluxograma | C++ |
+|---|---|---|---|
+| Maior que | | `A > B` | `A > B` |
+| Maior ou igual a | | `A >= B` | `A >= B` |
+| Menor que | | `A < B` | `A < B` |
+| Menor ou igual a | | `A <= B` | `A <= B` |
+| Igual a | | `A = B` | **`A == B`** |
+| Diferente de | | `A != B` | `A != B` |
+
+: {tbl-colwidths="[30,5,30,35]"}
+
+::: {.callout-important title="= é diferente de =="}
+Em C++, `=` é **atribuição** (`M = 7;` guarda 7 em M) e `==` é **comparação**
+(`M == 7` pergunta se M vale 7). Escrever `if (M = 7)` é um erro comum: o
+programa compila, mas não faz o que você espera.
+:::
+
+As comparações podem envolver variáveis, números, expressões, palavras e
+caracteres:
+
+```cpp
+if (A <= 85.45) ...		// variavel e numero
+if (M >= (N1 + N2)/2) ...	// variavel e expressao
+if (nome == "Januario") ...	// string: aspas duplas
+if (R != 'A') ...		// char: aspas simples
+```
+
+## Atividade proposta
+
+Faça um programa que calcula a velocidade média de um veículo, em km/h, a partir
+da distância D (m) e do tempo T (s). Em seguida, verifique se o veículo recebeu
+**multa**, de acordo com a velocidade máxima da via (80 km/h). Use uma variável
+`Multa`, que recebe as palavras `sim` ou `nao`.
+
+*Dica*: use o fluxograma feito na atividade da [Aula 5](a05.qmd).
+
+## Para treinar
+
+1. Leia um número inteiro e informe se ele é **par** ou **ímpar** (use `%`).
+2. Leia dois números e imprima o **maior** deles.
+3. Leia a temperatura de um forno industrial e imprima `ALERTA` se ela for
+   maior que 250 °C, ou `Normal` caso contrário.

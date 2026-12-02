@@ -1,0 +1,277 @@
+# A classe `vector` em C++
+
+::: {.callout-note title="Nesta aula"}
+- Métodos da classe `vector`: `size`, `resize`, `push_back` e outros.
+:::
+
+## Revisão
+
+No radar da aula anterior, os quatro vetores foram declarados com tamanho 5,
+então o programa guarda os dados de **apenas 5 veículos**. E se a quantidade
+de veículos for diferente?
+
+## Vetores de tamanho variável
+
+**1. Tamanho escolhido pelo usuário.** O vetor pode ser declarado com um
+tamanho lido do teclado:
+
+```cpp
+int N;
+cout << "Digite a quantidade de veiculos: ";
+cin >> N;
+
+vector <string> placa(N);
+vector <float> T(N);
+vector <float> Vm(N);
+vector <string> status(N);
+```
+
+**2. Sem tamanho definido.** O vetor também pode ser declarado vazio e ter seu
+tamanho definido depois:
+
+```cpp
+vector <string> placa;
+vector <float> T;
+```
+
+## Método `size()`
+
+Para percorrer um vetor de tamanho definido, o `for` deve passar por todas as
+suas posições. Uma forma prática de fazer isso é usar o método `size()`, que
+**retorna o número de elementos** do vetor:
+
+```cpp
+for (i=0; i<placa.size(); i++)
+```
+
+Como todos os vetores do radar têm o mesmo tamanho N, aplicar `size()` a
+qualquer um deles funcionaria.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	int N;
+	cout << "Digite a quantidade de veiculos: ";
+	cin >> N;
+
+	vector <string> placa(N);
+	vector <float> T(N);
+	vector <float> Vm(N);
+	vector <string> status(N);
+
+	float D, Vmax;
+	D = 1000;
+	Vmax = 80;
+
+	int i;
+	for (i=0; i<placa.size(); i++)
+	{
+		cout << "Digite a placa: ";
+		cin >> placa[i];
+		cout << "Digite o tempo: ";
+		cin >> T[i];
+
+		Vm[i] = 3.6*D/T[i];
+		if (Vm[i] > Vmax)
+		{
+			status[i] = "Multa";
+		}
+		else
+		{
+			status[i] = "OK";
+		}
+	}
+
+	int j;
+	for (j=0; j<placa.size(); j++)
+	{
+		cout << "Carro placa: " << placa[j] << " Vm = " << Vm[j] << ", " << status[j] << endl;
+	}
+
+	return 0;
+}
+```
+
+## Método `resize()`
+
+Para um vetor declarado sem tamanho, o método `resize(tam)` **altera o tamanho**
+do vetor para o valor desejado:
+
+```cpp
+vector <string> placa;
+vector <float> T;
+
+cin >> N;
+placa.resize(N);	// placa passa a ter N posicoes
+T.resize(N);
+```
+
+**Complete o programa**: redimensione os vetores e preencha os laços.
+
+```cpp
+#include <iostream>
+#include <_______>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	int N;
+	cout << "Digite a quantidade de veiculos: ";
+	cin >> _____;
+
+	vector <string> placa;
+	vector <float> T;
+	vector <float> Vm;
+	vector <string> status;
+
+	placa.resize(N);	// redimensiona placa para o tamanho N
+	_______________;	// redimensione T para o tamanho N
+	_______________;	// redimensione Vm para o tamanho N
+	_______________;	// redimensione status para o tamanho N
+
+	float D, Vmax;
+	D = 1000;
+	Vmax = 80;
+
+	int i;
+	for (i=0; __________; i++)
+	{
+		cout << "Digite a placa: ";
+		cin >> _________;
+		cout << "Digite o tempo: ";
+		cin >> _________;
+
+		__________________;
+
+		if (_______ > Vmax)
+		{
+			__________ = "Multa";
+		}
+		else
+		{
+			__________ = "OK";
+		}
+	}
+
+	int j;
+	for (j=0; __________; j++)
+	{
+		cout << "Carro placa: " << placa[__] << " Vm = " << Vm[__] << ", " << status[__] << endl;
+	}
+
+	return 0;
+}
+```
+
+## Método `push_back()`
+
+O método `push_back(valor)` **insere um elemento no final** do vetor,
+aumentando seu tamanho em 1:
+
+```cpp
+vector <string> placa;		// vazio
+placa.push_back("PLO7896");	// placa = {PLO7896}
+placa.push_back("JKI5489");	// placa = {PLO7896, JKI5489}
+placa.push_back("KLI6593");	// placa = {PLO7896, JKI5489, KLI6593}
+```
+
+Com ele, o programa pode receber dados de **quantos veículos forem
+necessários**, sem saber a quantidade de antemão. Usamos variáveis
+**auxiliares** para ler cada carro e depois as inserimos nos vetores:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	vector <string> placa;
+	vector <string> status;
+	vector <float> T;
+	vector <float> Vm;
+	float D, Vmax;
+	int j;
+
+	D = 1000;
+	Vmax = 80;
+
+	// variaveis auxiliares
+	string P, st;
+	float Tempo, Vmedia;
+
+	cout << "Digite a placa (digite fim para finalizar): ";
+	cin >> P;
+
+	while (P != "fim")
+	{
+		cout << "Digite o tempo: ";
+		cin >> Tempo;
+
+		Vmedia = 3.6*D/Tempo;
+
+		if (Vmedia > Vmax)
+		{
+			st = "Multa";
+		}
+		else
+		{
+			st = "OK";
+		}
+
+		placa.push_back(P);
+		T.push_back(Tempo);
+		Vm.push_back(Vmedia);
+		status.push_back(st);
+
+		cout << "Digite a placa (digite fim para finalizar): ";
+		cin >> P;
+	}
+
+	cout << endl << "Numero de veiculos: " << placa.size() << endl;
+	cout << endl << "Dados dos veiculos: " << endl;
+
+	for (j=0; j<placa.size(); j++)
+	{
+		cout << "Carro placa: " << placa[j];
+		cout << ", Vm = " << Vm[j] << ", ";
+		cout << status[j] << endl;
+	}
+
+	return 0;
+}
+```
+
+## Resumo dos métodos
+
+| Método | Operação |
+|---|---|
+| `X.size()` | Retorna o número de elementos do vetor X |
+| `X.resize(tam)` | Altera o tamanho do vetor X para `tam` |
+| `X.push_back(var)` | Insere `var` no final de X, aumentando seu tamanho |
+| `A = X` | Atribui ao vetor A uma cópia do vetor X |
+| `X.clear()` | Esvazia o vetor X |
+| `X.pop_back()` | Remove o último elemento de X |
+
+## Atividade proposta
+
+A partir do programa do radar com `push_back`:
+
+1. Faça uma varredura no vetor `status` e verifique quais veículos receberam
+   multa;
+2. Para cada veículo multado, insira sua placa em um vetor `placa_multados` e
+   sua velocidade média em um vetor `Vm_multados`;
+3. Imprima uma **carta padrão**, enviada apenas aos veículos multados, com a
+   placa e a velocidade média.
+
+## Para treinar
+
+1. Leia números reais até o usuário digitar um número negativo, guardando-os
+   com `push_back`. Ao final, imprima quantos números foram lidos e a média
+   deles.
+2. Leia uma lista de nomes até o usuário digitar `fim`. Depois, remova o último
+   nome com `pop_back()` e imprima a lista.

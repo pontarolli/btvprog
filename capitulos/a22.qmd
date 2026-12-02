@@ -1,0 +1,308 @@
+# Procedimentos
+
+::: {.callout-note title="Nesta aula"}
+- Funções × procedimentos;
+- Declaração de procedimentos;
+- Impressão de variáveis com procedimentos;
+- Passagem de argumentos por referência (`&`).
+:::
+
+## Funções × procedimentos
+
+Uma **função** recebe dados de entrada e retorna **um único** dado de saída
+(inteiro, real, string, vetor…), sem alterar os dados de entrada.
+
+A função `IMPRIME` da aula anterior apenas imprime um vetor: ela **não
+precisaria** retornar nada. Mas, como toda função deve retornar algo, ela
+devolvia um valor qualquer (`0`), sem utilidade para o programa principal.
+
+Para esses casos, usamos **procedimentos**. Um **procedimento** é um tipo
+específico de função que **não retorna** dados ao programa chamador. Sua
+aplicação mais básica é imprimir frases e dados na tela.
+
+## Descrição de procedimentos
+
+```cpp
+void IMPRIME(vector <float> A, int N){
+
+	int i;
+	for (i=0; i<N; i++)
+	{
+		cout << "Elemento " << i << " : " << A[i] << endl;
+	}
+}
+```
+
+1. **`void`** (do inglês, *vazio*): indica que se trata de um procedimento, sem
+   dado de saída;
+2. **Identificador**: o nome do procedimento (`IMPRIME`);
+3. **Lista de dados de entrada**: entre parênteses, cada um precedido pelo seu
+   tipo — aqui, um vetor de reais `A` e um inteiro `N`.
+
+Note que **não há** `return` no final.
+
+## Exemplo 1: leitura com função, impressão com procedimento
+
+O procedimento é descrito **antes** do programa principal, assim como as
+funções.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector <float> LEIA(int N){
+
+	vector <float> A(N);
+	int i;
+
+	for(i=0; i<N; i++)
+	{
+		cout << "Digite elemento " << i << " : ";
+		cin >> A[i];
+	}
+	return A;
+}
+
+void IMPRIME(vector <float> A, int N){
+
+	int i;
+	for (i=0; i<N; i++)
+	{
+		cout << "Elemento " << i << " : " << A[i] << endl;
+	}
+}
+
+int main(int argc, char** argv) {
+
+	int D;
+	vector <float> V1;
+
+	cout << "Digite a dimensao do vetor: ";
+	cin >> D;
+
+	cout << endl << "Leitura do vetor 1: " << endl;
+	V1 = LEIA(D);
+
+	cout << endl << "Impressao do vetor 1: " << endl;
+	IMPRIME(V1, D);
+
+	return 0;
+}
+```
+
+## Passagem por referência: `&`
+
+Procedimentos não retornam valores. Porém, um procedimento pode ter acesso ao
+**endereço de memória** de um dado de entrada e, assim, **alterar** esse dado.
+Esse acesso é indicado pelo caractere **`&`** antes do nome do parâmetro:
+
+```cpp
+void MODIFICA(vector <float> &B){
+
+	int i, N;
+
+	N = B.size();
+
+	for(i=0; i<N; i++)
+	{
+		cout << "Digite elemento " << i << " : ";
+		cin >> B[i];
+	}
+}
+```
+
+Neste caso, o programa chamador **não** envia uma cópia da variável, mas uma
+**referência** ao seu endereço de memória. Assim, `MODIFICA` tem acesso amplo
+ao conteúdo do vetor e pode modificá-lo.
+
+| Passagem | Sintaxe | O que a função recebe | Altera a variável original? |
+|---|---|---|---|
+| Por **valor** | `vector <float> B` | uma **cópia** | Não |
+| Por **referência** | `vector <float> &B` | o **endereço** da variável | **Sim** |
+
+## Exemplo 2: modificando um vetor
+
+O programa pede a dimensão do vetor; uma função lê o vetor V1, que é impresso
+por um procedimento; V1 é modificado pelo procedimento `MODIFICA` e impresso
+de novo.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector <float> LEIA(int N){
+	vector <float> A(N);
+	int i;
+	for(i=0; i<N; i++)
+	{
+		cout << "Digite elemento " << i << " : ";
+		cin >> A[i];
+	}
+	return A;
+}
+
+void IMPRIME(vector <float> A, int N){
+	int i;
+	for (i=0; i<N; i++)
+	{
+		cout << "Elemento " << i << " : " << A[i] << endl;
+	}
+}
+
+void MODIFICA(vector <float> &B){
+	int i, N;
+	N = B.size();
+	for(i=0; i<N; i++)
+	{
+		cout << "Digite elemento " << i << " : ";
+		cin >> B[i];
+	}
+}
+
+int main(int argc, char** argv) {
+
+	int D;
+	vector <float> V1;
+
+	cout << "Digite a dimensao do vetor: ";
+	cin >> D;
+
+	cout << endl << "Leitura do vetor 1: " << endl;
+	V1 = LEIA(D);
+
+	cout << endl << "Impressao do vetor 1: " << endl;
+	IMPRIME(V1, D);
+
+	cout << endl << "Modifique o vetor 1: " << endl;
+	MODIFICA(V1);
+
+	cout << endl << "Impressao do vetor 1 modificado: " << endl;
+	IMPRIME(V1, D);
+
+	return 0;
+}
+```
+
+## Exemplo 3: e sem o `&`?
+
+Se `MODIFICA` for escrito **sem** o `&` — `void MODIFICA(vector <float> B)` —,
+o procedimento recebe apenas uma **cópia** do vetor. Ele altera a cópia, mas o
+vetor `V1` do programa principal **não é modificado**: a segunda impressão
+mostra os mesmos valores da primeira. Teste!
+
+## Declarando antes, descrevendo depois
+
+Também é possível **declarar** as funções e procedimentos (apenas a primeira
+linha, terminada em `;`) antes do `main` e **descrevê-los** depois dele. Isso
+deixa o programa principal logo no início do arquivo:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Declaracao dos PROCEDIMENTOS de leitura e impressao
+void LEIA(vector <float> &A, int N);
+void IMPRIME(vector <float> A, int N);
+
+// Declaracao da FUNCAO que soma os vetores
+vector <float> SOMA(vector <float> A, vector <float> B, int N);
+
+int main(int argc, char** argv) {
+
+	int D;
+	vector <float> V1, V2, VR;
+
+	cout << "Digite a dimensao dos vetores: ";
+	cin >> D;
+	V1.resize(D);
+	V2.resize(D);
+	VR.resize(D);
+
+	cout << endl << "Leitura do vetor 1: " << endl;
+	LEIA(V1, D);
+
+	cout << endl << "Leitura do vetor 2: " << endl;
+	LEIA(V2, D);
+
+	VR = SOMA(V1, V2, D);
+
+	cout << endl << "Soma dos vetores: " << endl;
+	IMPRIME(VR, D);
+
+	return 0;
+}
+
+void LEIA(vector <float> &A, int N)
+{
+	int i;
+	for (i=0; i<N; i++)
+	{
+		cout << "Digite o elemento " << i << " : ";
+		cin >> A[i];
+	}
+}
+
+void IMPRIME(vector <float> A, int N)
+{
+	int i;
+	for(i=0; i<N; i++)
+	{
+		cout << "Elemento " << i << " : " << A[i] << endl;
+	}
+}
+
+vector <float> SOMA(vector <float> A, vector <float> B, int N){
+
+	vector <float> R(N);
+	int i;
+	for(i=0; i<N; i++)
+	{
+		R[i] = A[i] + B[i];
+	}
+	return R;
+}
+```
+
+Repare que, aqui, `LEIA` virou um **procedimento** que preenche o vetor
+recebido por referência, em vez de uma função que retorna um vetor novo.
+
+## Resumo
+
+- Procedimentos (`void`) não retornam nenhuma variável: eles têm acesso às
+  informações do programa chamador e processam sua tarefa diretamente sobre
+  elas;
+- Para **alterar** um dado, o procedimento precisa de acesso irrestrito à
+  variável: use `&` no parâmetro;
+- Procedimentos podem fazer mais do que funções, mas são mais "perigosos": os
+  dados do programa chamador ficam expostos às alterações.
+
+| Função | Procedimento |
+|---|---|
+| `vector <float> LEIA(int N)` | `void MODIFICA(vector <float> &B)` |
+| Retorna um valor com `return` | Não retorna valor (`void`) |
+| Não altera as entradas | Pode alterar as entradas passadas com `&` |
+
+## Atividade proposta
+
+1. Descreva uma **função** `LEIA_NOTAS` que recebe a quantidade N de alunos e
+   retorna um vetor com as notas da turma;
+2. Descreva um **procedimento** `MEDIA` que recebe dois vetores de notas (X e
+   Y) e um vetor de médias M **a ser modificado** (`&M`). O vetor M deve receber
+   a média das duas notas de cada aluno;
+3. Descreva um **procedimento** `IMPRIME_NOTAS` que imprime as duas notas e a
+   média de cada aluno;
+4. O programa principal deve chamar `LEIA_NOTAS` duas vezes e os procedimentos
+   dos itens 2 e 3.
+
+Desafio: na função `LEIA_NOTAS`, use um `while` para não aceitar notas fora do
+intervalo de 0 a 10.
+
+## Para treinar
+
+1. Escreva um procedimento `void ZERA(vector <float> &A)` que coloca zero em
+   todas as posições do vetor.
+2. Escreva um procedimento `void TROCA(float &a, float &b)` que troca os valores
+   de duas variáveis. Teste-o com e sem o `&`.

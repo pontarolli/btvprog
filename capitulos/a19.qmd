@@ -1,0 +1,250 @@
+# Funções
+
+::: {.callout-note title="Nesta aula"}
+- O que são funções;
+- Descrição de funções em C++;
+- Aplicação: combinação simples.
+:::
+
+## Introdução
+
+Um programa é uma sequência de comandos executados pelo computador para
+resolver um problema. O cálculo do fatorial de um número N, por exemplo:
+
+```{mermaid}
+flowchart LR
+  N["N"] --> F["Fatorial"] --> R["fat"]
+```
+
+## O problema: combinação simples
+
+A **combinação simples** conta quantos subconjuntos diferentes podem ser
+formados ao escolher elementos de um conjunto maior, **sem importar a ordem**.
+
+**Exemplo**: uma pizzaria tem 5 sabores — calabresa, frango, bacon, portuguesa
+e marguerita. Queremos uma pizza com **dois** sabores. Quantas combinações são
+possíveis?
+
+1. Calabresa e frango
+2. Calabresa e bacon
+3. Calabresa e portuguesa
+4. Calabresa e marguerita
+5. Frango e bacon
+6. Frango e portuguesa
+7. Frango e marguerita
+8. Bacon e portuguesa
+9. Bacon e marguerita
+10. Portuguesa e marguerita
+
+São possíveis **10 combinações**. A fórmula da combinação simples é:
+
+$$
+C = \frac{n!}{p!\,(n-p)!}
+$$
+
+em que $n$ é o número de elementos do conjunto maior e $p$ é o número de
+elementos de cada subconjunto. Para as pizzas, $n = 5$ e $p = 2$:
+
+$$
+C = \frac{5!}{2!\,3!} = \frac{120}{2 \cdot 6} = 10
+$$
+
+### Sem funções
+
+Com o que aprendemos até aqui, precisaríamos de **três** laços para calcular
+três fatoriais: `fat1` (de n), `fat2` (de p) e `fat3` (de n − p).
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	double fat1, fat2, fat3, n, p, i, C;
+
+	cout << "Digite o numero de sabores de pizza: ";
+	cin >> n;
+
+	cout << "Digite a quantidade de sabores na sua pizza: ";
+	cin >> p;
+
+	fat1 = 1;
+	for (i=1; i<=n; i++)
+	{
+		fat1 = fat1*i;
+	}
+	fat2 = 1;
+	for (i=1; i<=p; i++)
+	{
+		fat2 = fat2*i;
+	}
+	fat3 = 1;
+	for (i=1; i<=n-p; i++)
+	{
+		fat3 = fat3*i;
+	}
+
+	C = fat1/(fat2*fat3);
+
+	cout << "Combinacoes possiveis: " << C << endl;
+	return 0;
+}
+```
+
+O mesmo trecho de código aparece três vezes, mudando apenas o número. Isso é
+trabalhoso e facilita erros.
+
+## Funções
+
+Uma boa prática de programação é **decompor** o programa em pequenas partes,
+chamadas **funções**, que podem ser programadas e testadas de forma
+independente. No exemplo, uma mesma função `Fatorial` pode ser executada três
+vezes, com entradas diferentes:
+
+```{mermaid}
+flowchart LR
+  E["n, p"] --> CB["Combinação"]
+  CB --> F1["Fatorial(n)"]
+  CB --> F2["Fatorial(p)"]
+  CB --> F3["Fatorial(n − p)"]
+  CB --> S["C"]
+```
+
+### Descrição de uma função
+
+```cpp
+double Fatorial(double A) {
+
+	double fat, i;
+
+	fat = 1;
+	for (i=1; i<=A; i++)
+	{
+		fat = fat*i;
+	}
+
+	return fat;
+}
+```
+
+1. **Tipo da função** (`double`): o tipo de dado que a função **retorna**.
+   Qualquer tipo pode ser usado: `int`, `float`, `double`, `string`…
+2. **Identificador** (`Fatorial`): o nome da função.
+3. **Lista de dados de entrada** (`double A`): os parâmetros que a função
+   recebe, cada um precedido pelo seu tipo.
+4. **Dado de saída** (`return fat;`): o valor que a função devolve a quem a
+   chamou, do mesmo tipo da função.
+
+### Onde colocar a função
+
+Para ser usada no programa principal, a função deve ser descrita **antes** do
+`int main`:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+double Fatorial(double A) {	// 1. descricao da funcao
+	double fat, i;
+	fat = 1;
+	for (i=1; i<=A; i++)
+	{
+		fat = fat*i;
+	}
+	return fat;
+}
+
+int main(int argc, char** argv) {	// 2. programa principal
+
+	double F, n;
+
+	cout << "Digite um numero: ";
+	cin >> n;
+
+	F = Fatorial(n);
+
+	cout << n << "! = " << F << endl;
+	return 0;
+}
+```
+
+### Como a chamada funciona
+
+1. O programa principal usa as variáveis `F` e `n`;
+2. O usuário digita o valor de `n`;
+3. A chamada `Fatorial(n)` envia o valor de `n` para a função;
+4. `n` é `double`, assim como o parâmetro `A` esperado pela função;
+5. Dentro da função, `A` recebe o valor de `n`;
+6. A função calcula `fat`, o fatorial de `A`;
+7. O `return` devolve o valor de `fat` ao programa principal;
+8. Esse valor é guardado em `F`.
+
+## Combinação simples com a função `Fatorial`
+
+O programa principal envia três números diferentes para a função:
+
+| Chamada | Valor de A | Retorno |
+|---|---|---|
+| `Fatorial(n)` | 5 | 120 |
+| `Fatorial(p)` | 2 | 2 |
+| `Fatorial(n-p)` | 3 | 6 |
+
+$$
+C = \frac{\text{Fatorial}(n)}{\text{Fatorial}(p) \times \text{Fatorial}(n-p)} = \frac{120}{2 \times 6} = 10
+$$
+
+```cpp
+#include <iostream>
+using namespace std;
+
+double Fatorial(double A) {
+
+	double fat, i;
+
+	fat = 1;
+	for (i=1; i<=A; i++)
+	{
+		fat = fat*i;
+	}
+
+	return fat;
+}
+
+int main(int argc, char** argv) {
+
+	double C, n, p;
+
+	cout << "Digite n: ";
+	cin >> n;
+
+	cout << "Digite p: ";
+	cin >> p;
+
+	C = Fatorial(n)/(Fatorial(p)*Fatorial(n-p));
+
+	cout << "Combinacoes possiveis: " << C << endl;
+	return 0;
+}
+```
+
+## Atividade proposta
+
+O **arranjo simples** é um agrupamento estudado na análise combinatória. Dado
+um conjunto com $n$ elementos, o arranjo simples conta os agrupamentos
+**ordenados** e sem repetição que podem ser formados com $p$ elementos:
+
+$$
+A = \frac{n!}{(n-p)!}
+$$
+
+Faça o programa em C++ que calcula o arranjo simples usando a função
+`Fatorial`.
+
+## Para treinar
+
+1. Escreva uma função `float Quadrado(float x)` que retorna $x^2$ e use-a no
+   programa principal.
+2. Escreva uma função `float CelsiusParaFahrenheit(float c)` e imprima uma
+   tabela de conversão de 0 °C a 100 °C, de 10 em 10.
+3. Escreva uma função `int Maior(int a, int b)` que retorna o maior de dois
+   números.

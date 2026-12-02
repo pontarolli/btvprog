@@ -1,0 +1,162 @@
+# Operadores lógicos
+
+::: {.callout-note title="Nesta aula"}
+- Fluxograma com múltiplas decisões;
+- Operadores lógicos **E** e **OU**;
+- Precedência entre operadores aritméticos, relacionais e lógicos.
+:::
+
+## Fluxograma com múltiplas decisões
+
+Em determinada disciplina, o aluno precisa de **média maior ou igual a 6** e
+**frequência de pelo menos 75%** para ser aprovado. Faça o fluxograma de um
+programa que lê a frequência (F) e as quatro notas (N1, N2, N3, N4), calcula a
+média (M), determina o conceito (C) e apresenta M e C.
+
+- Aprovação por frequência: `F >= 75`;
+- Aprovação por nota: `M >= 6`.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"F, N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D{"F >= 75"}
+  D -- F --> R1["C ← reprovado"]
+  D -- V --> E{"M >= 6"}
+  E -- F --> R2["C ← reprovado"]
+  E -- V --> AP["C ← aprovado"]
+  R1 --> J((" "))
+  R2 --> J
+  AP --> J
+  J --> S[\"M, C"\]
+  S --> Z([Fim])
+```
+
+1. Início;
+2. Leitura das variáveis de entrada (F, N1, N2, N3, N4);
+3. Cálculo da média;
+4. **1º teste**: `F >= 75`. Se for falso, o aluno já está reprovado,
+   independentemente da média;
+5. **2º teste** (só se o 1º for verdadeiro): `M >= 6`. Falso → reprovado;
+   verdadeiro → aprovado;
+6. Os caminhos são unificados por um conector;
+7. Saída de M e C;
+8. Fim.
+
+O mesmo problema poderia ser resolvido testando a reprovação: `F < 75` e
+`M < 6`.
+
+## Operador lógico E
+
+Note que o aluno só é aprovado quando **os dois testes** são verdadeiros. O
+operador **E** combina dois testes e resulta verdadeiro **somente se ambos
+forem verdadeiros**. Com ele, as duas decisões viram uma só:
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"F, N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D{"(F >= 75) E (M >= 6)"}
+  D -- V --> AP["C ← aprovado"]
+  D -- F --> R["C ← reprovado"]
+  AP --> J((" "))
+  R --> J
+  J --> S[\"M, C"\]
+  S --> Z([Fim])
+```
+
+Tabela-verdade de `(F >= 75) E (M >= 6)`:
+
+| F >= 75 | M >= 6 | Resultado |
+|---|---|---|
+| Falso | Falso | **Falso** |
+| Falso | Verdadeiro | **Falso** |
+| Verdadeiro | Falso | **Falso** |
+| Verdadeiro | Verdadeiro | **Verdadeiro** |
+
+De forma genérica:
+
+| Teste 1 | Teste 2 | Teste 1 E Teste 2 |
+|---|---|---|
+| F | F | F |
+| F | V | F |
+| V | F | F |
+| V | V | V |
+
+## Operador lógico OU
+
+Considere o problema: após comprar um carro 0 km, o proprietário deve fazer a
+**manutenção preventiva** após rodar 10.000 km **ou** após 6 meses da compra.
+Basta que **uma** das condições seja satisfeita:
+
+- Quilometragem: `Q >= 10000`;
+- Tempo em meses: `T >= 6`.
+
+O operador **OU** combina dois testes e resulta verdadeiro se **pelo menos um**
+deles for verdadeiro.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"Q, T"/]
+  B --> D{"(Q >= 10000) OU (T >= 6)"}
+  D -- V --> S1["M ← sim"]
+  D -- F --> S2["M ← não"]
+  S1 --> J((" "))
+  S2 --> J
+  J --> S[\"M"\]
+  S --> Z([Fim])
+```
+
+| Teste 1 | Teste 2 | Teste 1 OU Teste 2 |
+|---|---|---|
+| F | F | F |
+| F | V | V |
+| V | F | V |
+| V | V | V |
+
+## Precedência entre operadores
+
+Ao analisar uma expressão, aplica-se uma **ordem** entre os operadores:
+
+1. Operações **aritméticas** (`*`, `/`, `%` antes de `+`, `-`);
+2. Operações **relacionais** (`<`, `<=`, `>`, `>=`, `=`, `!=`);
+3. Operações **lógicas**: o **E** tem prioridade sobre o **OU**.
+
+Parênteses podem ser usados para mudar essa ordem.
+
+**Exemplo**: dados `A ← 10`, `B ← 25`, `C ← 30`, resolva
+`(C < B + A) OU (B > C) E (A != 15 - 5)`.
+
+1. Aritméticas: `(30 < 35) OU (25 > 30) E (10 != 10)`;
+2. Relacionais: `V OU F E F`;
+3. Lógicas — primeiro o E: `F E F = F`; depois o OU: `V OU F = V`.
+
+**Resultado final: Verdadeiro.**
+
+## Atividade proposta
+
+Faça o fluxograma de um programa que calcula a velocidade média de um veículo
+em km/h a partir da distância D (m) e do tempo T (s). Em seguida, determine a
+quantidade de **pontos na CNH** (P) atribuída ao motorista:
+
+| Velocidade média | Pontos (P) |
+|---|---|
+| `Vm <= 80` | 0 |
+| `Vm > 80 E Vm <= 96` | 4 |
+| `Vm > 96 E Vm <= 120` | 5 |
+| `Vm > 120` | 7 |
+
+## Para treinar
+
+Considerando `A ← 3`, `B ← 4` e `C ← 8`, responda verdadeiro ou falso:
+
+1. `A >= 3`
+2. `B < 5`
+3. `(A >= 3) E (B < 5)`
+4. `(C != 3) OU (A > 3)`
+5. `(A > 3) E (C = 8)`
+6. `(A = 3) OU (B >= 2) E (C = 8)`
+7. `(A = 3) E (B <= 4) E (C < A + B)`
+8. `(A != 3) OU (B = 4) E (C <= 2*B)`
+9. `(B > A) E (C != 2*B)`
+10. `(B > A + 2) E (C > A + B)`

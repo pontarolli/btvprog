@@ -1,0 +1,259 @@
+# Aplicações de funções
+
+::: {.callout-note title="Nesta aula"}
+- Revisão de funções;
+- Exemplos: soma, multiplicação e resistência equivalente.
+:::
+
+## Revisão
+
+Uma **função** é um algoritmo que recebe dados de entrada e **retorna um único
+dado de saída** ao programa que a chamou. O dado de saída é calculado pela
+tarefa específica da função, **sem alterar** os dados vindos do programa
+principal.
+
+```cpp
+tipo Identificador(tipo entrada1, tipo entrada2, ...) {
+	// tarefa da funcao
+	return saida;
+}
+```
+
+## Exemplo 1: função `SOMA`
+
+- Dados de entrada: `A` e `B`, do tipo `float`;
+- Dado de saída: `S`, do tipo `float`.
+
+**Complete o programa**:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+float SOMA (_________, ________){
+	float ______;
+	S = A + B;
+	return __;
+}
+
+int main(int argc, char** argv) {
+
+	float x, y, s;
+
+	cout << "Valor do numero x: ";
+	cin >> x;
+
+	cout << "Valor do numero y: ";
+	cin >> y;
+
+	___ = SOMA(______);
+
+	cout << "x + y = " << s << endl;
+
+	return 0;
+}
+```
+
+## Exemplo 2: funções `SOMA` e `MULTIPLICA`
+
+- As funções `SOMA` e `MULTIPLICA` recebem os valores de `x` e `y`;
+- `SOMA` calcula `x + y` e devolve o valor para a variável `s`;
+- `MULTIPLICA` calcula `x * y` e devolve o valor para a variável `m`;
+- As funções **não alteram** os valores de `x` e `y`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+float SOMA (float A, float B){
+	float S;
+	S = A + B;
+	return S;
+}
+
+float MULTIPLICA (float A, float B){
+	float P;
+	P = A*B;
+	return P;
+}
+
+int main(int argc, char** argv) {
+
+	float x, y, s, m;
+
+	cout << "Valor do numero x: ";
+	cin >> x;
+
+	cout << "Valor do numero y: ";
+	cin >> y;
+
+	s = SOMA(x,y);
+	m = MULTIPLICA(x,y);
+
+	cout << "x+y = " << s << endl;
+	cout << "x*y = " << m << endl;
+
+	return 0;
+}
+```
+
+::: {.callout-note}
+Os nomes dos parâmetros (`A`, `B`) não precisam ser iguais aos nomes das
+variáveis do programa principal (`x`, `y`). Na chamada `SOMA(x,y)`, `A` recebe
+o valor de `x` e `B` recebe o valor de `y`, **na ordem** em que aparecem.
+:::
+
+## Exemplo 3: resistência equivalente
+
+Um aluno quer um programa que calcula a resistência equivalente de dois
+resistores em **série** ou em **paralelo**:
+
+$$
+R_{eq,\,série} = R_1 + R_2
+\qquad\qquad
+R_{eq,\,paralelo} = \frac{R_1 \cdot R_2}{R_1 + R_2}
+$$
+
+Para isso, ele cria duas funções:
+
+- `R_serie`: calcula a resistência em série de R1 e R2;
+- `R_paralelo`: calcula a resistência em paralelo de R1 e R2.
+
+Em ambas, os dados de entrada são R1 e R2 (reais) e a saída é `Req`. Repare
+que cada função calcula `Req` de um jeito.
+
+**Complete o programa**:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+float R_serie(____________,__________){
+	float Req;
+	________________;
+	return Req;
+}
+
+float R_paralelo(_____________,____________){
+	float Req;
+	________________;
+	return Req;
+}
+
+int main(int argc, char** argv) {
+
+	float r1, r2, R;
+	string config;
+
+	cout << "Configuracao dos resistores (S ou P): ";
+	cin >> config;
+
+	cout << "Valor do resistor 1: ";
+	cin >> r1;
+
+	cout << "Valor do resistor 2: ";
+	cin >> r2;
+
+	if (config == "S")
+	{
+		R = _________________;
+	}
+	if (config == "P")
+	{
+		R = __________________;
+	}
+
+	cout << "Resistencia equivalente: " << R << endl;
+
+	return 0;
+}
+```
+
+::: {.callout-caution collapse="true" title="Ver uma solução"}
+```cpp
+#include <iostream>
+using namespace std;
+
+float R_serie(float R1, float R2){
+	float Req;
+	Req = R1 + R2;
+	return Req;
+}
+
+float R_paralelo(float R1, float R2){
+	float Req;
+	Req = (R1*R2)/(R1+R2);
+	return Req;
+}
+
+int main(int argc, char** argv) {
+
+	float r1, r2, R;
+	string config;
+
+	cout << "Configuracao dos resistores (S ou P): ";
+	cin >> config;
+
+	cout << "Valor do resistor 1: ";
+	cin >> r1;
+
+	cout << "Valor do resistor 2: ";
+	cin >> r2;
+
+	if (config == "S")
+	{
+		R = R_serie(r1,r2);
+	}
+	if (config == "P")
+	{
+		R = R_paralelo(r1,r2);
+	}
+
+	cout << "Resistencia equivalente: " << R << endl;
+
+	return 0;
+}
+```
+:::
+
+## Atividade proposta
+
+Um grupo de 3 alunos vai fazer um programa em C++ que calcula as raízes de
+equações do segundo grau $ax^2 + bx + c = 0$. O programa lê `a`, `b` e `c` e
+calcula as raízes `x1` e `x2`. O trabalho foi dividido assim:
+
+1. Um aluno faz a função **`Delta`**, que recebe `a`, `b`, `c` e retorna
+   $\Delta = b^2 - 4ac$;
+2. Outro aluno faz a função **`Verifica`**, que recebe `delta` e retorna
+   `"sim"` se $\Delta \ge 0$ (há raízes reais) ou `"nao"` se $\Delta < 0$;
+3. O terceiro aluno faz as funções **`raiz1`** e **`raiz2`**, que recebem
+   `delta`, `a`, `b` e retornam
+   $$
+   X_1 = \frac{-b + \sqrt{\Delta}}{2a} \qquad X_2 = \frac{-b - \sqrt{\Delta}}{2a}
+   $$
+   (use `#include <cmath>`);
+4. Todos fazem o **programa principal**, que lê `a`, `b`, `c`, chama as
+   funções na ordem correta e apresenta as raízes reais, se existirem — ou
+   informa que não existem.
+
+```{mermaid}
+flowchart LR
+  E["a, b, c"] --> P["Principal"]
+  P --> D["Delta"]
+  P --> V["Verifica"]
+  P --> R1["raiz1"]
+  P --> R2["raiz2"]
+  P --> S["x1, x2"]
+```
+
+::: {.callout-warning title="Atenção aos parênteses"}
+Em C++, `(-b + sqrt(delta))/2*a` divide por 2 e **depois multiplica** por `a`.
+O correto é `(-b + sqrt(delta))/(2*a)`.
+:::
+
+## Para treinar
+
+1. Escreva uma função que calcula a potência elétrica $P = V \cdot I$ e outra
+   que calcula $P = R \cdot I^2$. Deixe o usuário escolher qual usar.
+2. Escreva uma função `string Classifica(float temp)` que retorna `"baixa"`,
+   `"normal"` ou `"alta"` conforme a temperatura de um processo.

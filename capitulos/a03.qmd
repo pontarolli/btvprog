@@ -1,0 +1,93 @@
+# Software
+
+::: {.callout-note title="Nesta aula"}
+- Categorias de software;
+- Desenvolvimento de software;
+- Algoritmo.
+:::
+
+## Categorias de software
+
+Software de sistema (básico)
+: trabalha integrado ao hardware, coordenando as tarefas de cálculo,
+  transferência e armazenamento de dados. Fazem parte dessa categoria o
+  **sistema operacional** (responsável pelo funcionamento geral do computador)
+  e os **utilitários** (que auxiliam o sistema operacional, como gerenciadores
+  de dispositivos, mídias e programas).
+
+Software aplicativo
+: realiza algum trabalho específico para o usuário: editor de textos,
+  navegador, planilha, aplicativo de supervisório etc.
+
+Compiladores
+: softwares usados para criar outros softwares (aplicativos, sites e jogos).
+
+## Desenvolvimento de software
+
+Um software é representado pelos **dados** e **instruções** que um ser humano
+definiu. Considere um **radar de velocidade média**, que mede quanto tempo um
+carro leva para percorrer um trecho da rodovia:
+
+- **Dados**: placa do carro, tempo para percorrer o trecho, distância do
+  trecho;
+- **Instruções**: a fórmula da velocidade média (em km/h):
+
+$$
+V_m = 3{,}6 \cdot \frac{D}{T}
+$$
+
+com $D$ em metros e $T$ em segundos (o fator $3{,}6$ converte m/s em km/h).
+
+Os dados de um software podem ser classificados em:
+
+Variáveis de entrada
+: fornecidas pelo usuário ou por um sistema de coleta. No radar, a **placa** e
+  o **tempo** de cada carro são coletados pelo equipamento.
+
+Parâmetros
+: valores definidos pelo programador. No radar, a **distância** do trecho é
+  definida pelo programador e a **constante 3,6** vem da Física.
+
+Variáveis de saída
+: resultado de alguma operação. No radar, a **velocidade média**.
+
+```{mermaid}
+flowchart LR
+  E["Variáveis de entrada<br/>placa, T"] --> S["Software<br/>(parâmetros: D, 3,6)"] --> O["Variáveis de saída<br/>Vm"]
+```
+
+## Algoritmo
+
+Para desenvolver um software, primeiro estudamos **algoritmos** e **lógica**.
+
+> Um **algoritmo** é um conjunto de regras para a solução de um problema.
+
+Uma receita culinária é um exemplo de algoritmo: ela descreve as regras
+necessárias para atingir um objetivo.
+
+**Objetivo**: preparar uma torta de limão.
+
+1. Triture 200 g de biscoito de maisena no liquidificador;
+2. Acrescente 150 g de margarina e bata mais um pouco;
+3. Despeje a massa em uma forma de fundo removível;
+4. Com as mãos, espalhe os biscoitos triturados no fundo e nas laterais da
+   forma, cobrindo toda a área de maneira uniforme;
+5. Leve ao forno médio (180 °C), preaquecido, por aproximadamente 10 minutos;
+6. Bata 1 lata de leite condensado, 1 caixa de creme de leite e o suco de 4
+   limões no liquidificador;
+7. Quando a massa estiver assada, despeje o recheio e acrescente raspas de
+   limão;
+8. Leve à geladeira por 30 minutos.
+
+Repare que os passos têm uma **ordem**, são **finitos** e cada um tem um
+**significado claro**. Essas são as características de um algoritmo, que
+estudaremos na próxima aula.
+
+## Para treinar
+
+1. Classifique em software de sistema, aplicativo ou compilador: Windows,
+   navegador de internet, Dev-C++, antivírus, planilha eletrônica, Linux.
+2. Escreva um algoritmo (passo a passo) para trocar uma lâmpada queimada.
+3. Um programa converte uma temperatura de °C para °F usando
+   $F = 1{,}8 \cdot C + 32$. Quais são a variável de entrada, os parâmetros e a
+   variável de saída?

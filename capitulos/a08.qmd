@@ -1,0 +1,199 @@
+# Interação em linguagem C++
+
+::: {.callout-note title="Nesta aula"}
+- Impressão de frases;
+- Declaração de variáveis;
+- Leitura de variáveis;
+- Impressão de variáveis.
+:::
+
+## Estrutura básica
+
+Todo programa desta aula parte da seguinte estrutura:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	// Espaco para a programacao!!!
+
+	return 0;	// Comando que finaliza o programa
+}
+```
+
+## Impressão de frases
+
+A biblioteca `<iostream>` oferece o comando `cout` para imprimir frases. O
+texto entre aspas duplas é impresso **exatamente** como está escrito.
+
+```cpp
+cout << "Bem-vindo ao curso de programacao!";
+```
+
+Para **pular uma linha** após a frase, use `endl` ou `\n`:
+
+```cpp
+cout << "Primeira linha" << endl;
+cout << "Segunda linha\n";
+```
+
+Também é possível usar o `printf`, herdado da linguagem C (biblioteca
+`<cstdio>`):
+
+```cpp
+printf("Ola, mundo!\n");
+```
+
+::: {.callout-tip}
+Evite acentos nas mensagens: o console do Windows pode exibi-los de forma
+incorreta. Escreva `"Digite a nota do aluno"`, `"Media"`, `"eh"` etc.
+:::
+
+## Tipos de dados
+
+Antes de ler ou guardar um valor, é preciso **declarar** a variável, informando
+o seu **tipo**. A declaração reserva um espaço na memória para a variável.
+
+| Tipo de dado | Declaração em C++ | Exemplos | Especificador (`printf`/`scanf`) |
+|---|---|---|---|
+| Números inteiros | `int` | `-1`, `2`, `0`, `1989` | `%d` ou `%i` |
+| Números reais | `float` | `-1.4`, `0.7`, `1.88` | `%f` |
+| Caractere único | `char` | `'a'`, `'5'`, `'+'` | `%c` |
+| Cadeia de caracteres de tamanho definido | `char nome[30]` | `"AB"` | `%s` |
+| Cadeia de caracteres (palavra/texto) | `string` | `"Eduardo"` | — (use `cin`/`cout`) |
+
+```cpp
+string nome;		// uma palavra
+int nascimento;		// numero inteiro
+float altura;		// numero real
+char rh;		// um unico caractere, ex.: '+' ou '-'
+```
+
+## Leitura e impressão com `cin` e `cout`
+
+O comando `cin >>` lê um valor digitado pelo usuário e o guarda na variável. O
+comando `cout <<` pode imprimir frases e variáveis em sequência.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	string nome, time;
+
+	cout << "Digite seu nome: ";
+	cin >> nome;
+
+	cout << "Digite seu time: ";
+	cin >> time;
+
+	cout << "Seu nome eh " << nome << endl;
+	cout << "Seu time eh " << time << endl;
+
+	return 0;
+}
+```
+
+### Lendo uma linha inteira
+
+O `cin >>` lê apenas **até o primeiro espaço**. Se o usuário digitar
+`Real Madrid`, só `Real` será guardado. Para ler a linha inteira, use
+`getline`:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	string nome, time;
+
+	cout << "Digite seu nome completo: ";
+	getline(cin, nome);
+
+	cout << "Digite seu time: ";
+	getline(cin, time);
+
+	cout << "Nome: " << nome << endl;
+	cout << "Time: " << time << endl;
+
+	return 0;
+}
+```
+
+::: {.callout-warning}
+Se você usar `cin >>` e depois `getline`, a quebra de linha que sobrou do
+`cin >>` faz o `getline` ler uma linha vazia. Coloque `cin.ignore();` entre os
+dois para descartá-la.
+:::
+
+## Leitura e impressão com `scanf` e `printf`
+
+Os comandos da linguagem C (biblioteca `<cstdio>`) usam **especificadores**
+para indicar o tipo da variável:
+
+```cpp
+scanf("%especificador", &variavel);	// leitura
+printf("texto %especificador\n", variavel);	// impressao
+```
+
+- No `scanf`, o `&` antes do nome indica o **endereço** da variável, onde o
+  valor lido será guardado;
+- No `printf`, o especificador marca a **posição** onde o valor da variável será
+  impresso.
+
+```cpp
+#include <iostream>
+#include <cstdio>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	int nascimento;
+	float altura;
+	char tiposangue[3];
+	char rh;
+
+	printf("Ano de nascimento: ");
+	scanf("%d", &nascimento);
+
+	printf("Altura: ");
+	scanf("%f", &altura);
+
+	printf("Tipo sanguineo (A, B, AB ou O): ");
+	scanf("%s", tiposangue);	// vetor de char: sem &
+
+	printf("Fator RH (+ ou -): ");
+	scanf(" %c", &rh);	// o espaco antes de %c ignora o Enter anterior
+
+	printf("Nascimento: %d\n", nascimento);
+	printf("Altura: %.2f\n", altura);
+	printf("Sangue: %s%c\n", tiposangue, rh);
+
+	return 0;
+}
+```
+
+::: {.callout-important}
+O tipo `string` do C++ **não** funciona com `scanf`/`printf`. Para variáveis
+`string`, use sempre `cin` e `cout`.
+:::
+
+## Resumo
+
+| Operação | C++ (`<iostream>`) | C (`<cstdio>`) |
+|---|---|---|
+| Leitura | `cin >> variavel;` | `scanf("%tipo", &variavel);` |
+| Saída | `cout << variavel;` | `printf("%tipo", variavel);` |
+| Pular linha | `endl` ou `"\n"` | `"\n"` |
+
+## Para treinar
+
+1. Faça um programa que leia o nome, o ano de nascimento e a altura de uma
+   pessoa e imprima uma ficha com esses dados.
+2. Faça um programa que leia o nome completo (com espaços) e a cidade de uma
+   pessoa e imprima: `<nome> mora em <cidade>`.
+3. Refaça o exercício 1 usando `scanf` e `printf` (exceto para o nome).

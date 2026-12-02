@@ -1,0 +1,114 @@
+# Fluxogramas com decisão
+
+::: {.callout-note title="Nesta aula"}
+- Fluxograma com comando de decisão;
+- Operadores relacionais;
+- Revisão dos operadores aritméticos.
+:::
+
+## Fluxograma com comando de decisão
+
+Esse tipo de fluxograma possui um processo de **decisão**, que permite escolher
+um entre dois caminhos a partir de um **teste**:
+
+- dentro do losango escreve-se a **expressão de teste**;
+- o resultado do teste é um **valor lógico**: Verdadeiro (V) ou Falso (F);
+- as setas que saem do losango indicam o caminho a seguir, de acordo com o
+  resultado do teste.
+
+```{mermaid}
+flowchart TD
+  T{"M >= 6"} -- V --> A[caminho verdadeiro]
+  T -- F --> B[caminho falso]
+```
+
+**Exemplo**: faça um fluxograma para um programa que calcula a média (M) de
+quatro notas de um aluno (N1, N2, N3 e N4) e, em seguida, determina o conceito
+(C) do aluno:
+
+- se a média for maior ou igual a 6: `C ← aprovado`;
+- caso contrário: `C ← reprovado`.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D{"M >= 6"}
+  D -- V --> E["C ← aprovado"]
+  D -- F --> F["C ← reprovado"]
+  E --> G((" "))
+  F --> G
+  G --> H[\"M, C"\]
+  H --> I([Fim])
+```
+
+1. Leitura das notas (N1, N2, N3, N4);
+2. Cálculo da média, atribuída à variável M;
+3. Teste `M >= 6`: se verdadeiro, `C ← aprovado`; se falso, `C ← reprovado`;
+4. Um **conector** (círculo) unifica os dois caminhos;
+5. Saída da média e do conceito (M, C);
+6. Fim.
+
+## Operadores relacionais
+
+Operadores relacionais **comparam valores** e retornam um resultado lógico
+(verdadeiro ou falso).
+
+| Operador | Ação | Exemplo |
+|---|---|---|
+| `>` | Maior que | `A > B` |
+| `>=` | Maior ou igual a | `A >= B` |
+| `<` | Menor que | `A < B` |
+| `<=` | Menor ou igual a | `A <= B` |
+| `=` | Igual a | `A = B` |
+| `!=` | Diferente de | `A != B` |
+
+**Exemplos**, com `A ← 10` e `B ← 20`:
+
+| Teste | Resultado | Teste | Resultado |
+|---|---|---|---|
+| `A > B` | Falso | `A = B - 10` | Verdadeiro |
+| `A < B` | Verdadeiro | `A < B - 5` | Verdadeiro |
+| `B > 2*A` | Falso | `B >= 25` | Falso |
+| `B >= 2*A` | Verdadeiro | `A >= 10` | Verdadeiro |
+| `A != B/2` | Falso | `A != 10` | Falso |
+
+## Resumo
+
+| Elemento | Símbolo no fluxograma |
+|---|---|
+| Início e fim | Terminal (oval) |
+| Entrada de dados | Paralelogramo |
+| Operações (cálculo, atribuição) | Retângulo |
+| Tomada de decisão | Losango |
+| Saída de dados | Paralelogramo invertido |
+
+Operadores aritméticos: `+`, `-`, `*`, `/`, `%`.
+Operadores relacionais: `>`, `>=`, `<`, `<=`, `=`, `!=`.
+
+## Atividade proposta
+
+Faça o fluxograma de um programa que calcula a velocidade média de um veículo
+em km/h a partir da distância (D), em metros, e do tempo (T), em segundos
+($V_m = 3{,}6 \cdot D/T$).
+
+Em seguida, faça uma lógica que verifique se o veículo recebeu **multa**, de
+acordo com a velocidade máxima da via (80 km/h). Use uma variável `Multa`, que
+recebe as palavras `sim` ou `não`, dependendo do resultado do teste.
+
+Responda: quais são as variáveis de entrada, os parâmetros e as variáveis de
+saída?
+
+## Para treinar
+
+1. Faça o fluxograma de um programa que lê dois valores inteiros A e B. Se
+   forem iguais, some os dois valores e atribua o resultado a C; caso
+   contrário, multiplique-os e atribua o resultado a C. Apresente C.
+2. Considerando `A ← 25`, `B ← 22` e `C ← 50`, responda verdadeiro ou falso:
+
+   | | | |
+   |---|---|---|
+   | `A < C - B` | `C > A + B` | `C <= 2*A` |
+   | `3 - A > -B` | `A - B != 3` | `200 = 4*A + 2*C` |
+   | `A + B < C` | `A < B` | `A != 10` |
+   | `B != C - 28` | `A + B + C > 100` | `B = A - C - 3` |

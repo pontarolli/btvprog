@@ -1,0 +1,18 @@
+# Referências bibliográficas {.unnumbered}
+
+- BACKES, André. **Linguagem C: completa e descomplicada**. 2. ed. Rio de
+  Janeiro: LTC, 2018.
+- MARÇULA, Marcelo; BENINI FILHO, Pio Armando. **Informática: conceitos e
+  aplicações**. 4. ed. São Paulo: Érica, 2013.
+- MIZRAHI, Viviane Victorine. **Treinamento em linguagem C++**: módulo 1. São
+  Paulo: Pearson Education do Brasil, 2006.
+- SOUZA, Marco A. Furlan et al. **Algoritmos e lógica de programação**: um texto
+  introdutório para engenharia. 2. ed. São Paulo: Cengage Learning, 2011.
+- NEPOMUCENO, Leonardo. **Introdução à Ciência da Computação**. Bauru: Unesp,
+  2023. Notas de aula.
+
+## Na internet
+
+- Dev-C++ (Orwell): <https://sourceforge.net/projects/orwelldevcpp/>
+- Referência da linguagem C++ (em inglês): <https://cplusplus.com/reference/>
+- Compilador on-line: <https://www.onlinegdb.com/>

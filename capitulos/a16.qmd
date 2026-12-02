@@ -1,0 +1,262 @@
+# Vetores em C++
+
+::: {.callout-note title="Nesta aula"}
+- Declaração, leitura, manipulação e impressão de vetores.
+:::
+
+## O problema do radar
+
+Considere o radar de velocidade média. O equipamento (hardware) capta:
+
+- a **placa** do carro: `placa`;
+- o **tempo** para atravessar o trecho de distância D: `T`.
+
+O programa (software) deve calcular e informar:
+
+- a **velocidade média**: `Vm`;
+- o **status** de multa, com base na velocidade máxima (`Vmax`): `status`.
+
+Parâmetros: `D = 1000` m e `Vmax = 80` km/h.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"placa, T"/]
+  B --> C["Vm ← 3,6*D/T"]
+  C --> D{"Vm > Vmax"}
+  D -- V --> M["status ← Multa"]
+  D -- F --> O["status ← OK"]
+  M --> J((" "))
+  O --> J
+  J --> S[\"Vm, status"\]
+  S --> Z([Fim])
+```
+
+Feito assim, o programa é executado uma única vez, para um só carro. Para que
+se repita para mais carros, colocamos o algoritmo dentro de um `for`. Exemplo,
+para 5 carros:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	string placa;
+	float T;
+	float Vm;
+	string status;
+	float D, Vmax;
+	D = 1000;
+	Vmax = 80;
+
+	int i;
+	for (i=0; i<5; i++)
+	{
+		cout << "Digite a placa: ";
+		cin >> placa;
+		cout << "Digite o tempo: ";
+		cin >> T;
+
+		Vm = 3.6*D/T;
+		if (Vm > Vmax)
+		{
+			status = "Multa";
+		}
+		else
+		{
+			status = "OK";
+		}
+	}
+	cout << "Carro placa: " << placa << " Vm = " << Vm << ", " << status << endl;
+
+	return 0;
+}
+```
+
+Repare que, depois de digitadas todas as placas e tempos, o programa só mostra
+a velocidade e o status do **último** carro. Os dados dos 4 primeiros foram
+**perdidos**: cada variável guarda apenas **um** valor por vez.
+
+## Vetores
+
+Para guardar os dados de todos os carros, usamos **vetores**. Um vetor é uma
+variável com várias "caixinhas", cada uma capaz de armazenar um valor:
+
+| índice | placa | T | Vm | status |
+|---|---|---|---|---|
+| 0 | GHU1987 | 41 | 87.80 | Multa |
+| 1 | UJI8976 | 45.6 | 78.94 | OK |
+| 2 | JOY8754 | 39.9 | 90.22 | Multa |
+| 3 | KJH0989 | 46.3 | 77.75 | OK |
+| 4 | KJH6780 | 42.5 | 84.70 | Multa |
+
+### Declaração
+
+Em C++, usamos a classe `vector`, da biblioteca `<vector>`:
+
+```cpp
+#include <vector>
+```
+
+```cpp
+vector <float> nome_var(tamanho);	// vetor de numeros reais
+vector <int> nome_var(tamanho);		// vetor de numeros inteiros
+vector <string> nome_var(tamanho);	// vetor de palavras
+```
+
+Para o radar, quatro vetores de tamanho 5:
+
+```cpp
+vector <string> placa(5);
+vector <string> status(5);
+vector <float> T(5);
+vector <float> Vm(5);
+```
+
+### Índices
+
+Cada caixinha do vetor tem um **índice**, que começa em **0**. Um vetor de
+tamanho 5 tem os índices 0, 1, 2, 3 e 4. Para acessar uma posição, escreve-se o
+índice entre colchetes:
+
+```cpp
+placa[0] = "GHU1987";
+placa[1] = "UJI8976";
+cout << placa[0] << endl;
+```
+
+::: {.callout-warning}
+Em um vetor de tamanho 5, **não existe** `placa[5]`. Acessar uma posição fora do
+vetor é um erro que pode travar o programa ou mostrar valores sem sentido.
+:::
+
+### Leitura e impressão com `for`
+
+Para ler ou imprimir um vetor inteiro, usamos um `for` em que a variável de
+controle `i` vai de 0 até o tamanho do vetor menos 1. Em cada iteração, o
+**índice** do vetor é o valor de `i`:
+
+```cpp
+for (i=0; i<5; i++)
+{
+	cout << "Digite a placa: ";
+	cin >> placa[i];
+}
+
+for (i=0; i<5; i++)
+{
+	cout << placa[i] << endl;
+}
+```
+
+| iteração | posição lida |
+|---|---|
+| i = 0 | `placa[0]` |
+| i = 1 | `placa[1]` |
+| … | … |
+| i = 4 | `placa[4]` |
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> I0["i ← 0"]
+  I0 --> TI{"i < 5"}
+  TI -- V --> L[/"placa[i]"/]
+  L --> II["i++"]
+  II --> TI
+  TI -- F --> J0["j ← 0"]
+  J0 --> TJ{"j < 5"}
+  TJ -- V --> S[\"placa[j]"\]
+  S --> JJ["j++"]
+  JJ --> TJ
+  TJ -- F --> Z([Fim])
+```
+
+## O radar com vetores
+
+A resolução tem os seguintes passos:
+
+1. Ler os vetores `placa` e `T`;
+2. Preencher o vetor `Vm` com a expressão $V_m[i] = 3{,}6 \cdot D / T[i]$;
+3. Preencher o vetor `status` de acordo com `Vm[i]` em cada posição;
+4. Imprimir os dados de todos os carros.
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	vector <string> placa(5);
+	vector <string> status(5);
+	vector <float> T(5);
+	vector <float> Vm(5);
+
+	float D, Vmax;
+	int i, j;
+
+	D = 1000;
+	Vmax = 80;
+
+	for (i=0; i<5; i++)
+	{
+		cout << "Digite a placa: ";
+		cin >> placa[i];
+		cout << "Digite o tempo: ";
+		cin >> T[i];
+
+		Vm[i] = 3.6*D/T[i];
+
+		if (Vm[i] > Vmax)
+		{
+			status[i] = "Multa";
+		}
+		else
+		{
+			status[i] = "OK";
+		}
+	}
+
+	cout << endl << "Dados dos veiculos: " << endl;
+	for (j=0; j<5; j++)
+	{
+		cout << "Carro placa: " << placa[j];
+		cout << ", Vm = " << Vm[j] << ", ";
+		cout << status[j] << endl;
+	}
+
+	return 0;
+}
+```
+
+Com os vetores preenchidos, é possível obter os dados de **qualquer** carro.
+Por exemplo, o programa pode perguntar ao usuário o índice do carro desejado:
+
+```cpp
+int k;
+cout << "Qual carro (0 a 4)? ";
+cin >> k;
+cout << placa[k] << " - " << Vm[k] << " km/h - " << status[k] << endl;
+```
+
+## Atividade proposta
+
+O professor quer um programa que receba o **nome** e duas notas (N1 e N2) dos
+alunos de uma turma de **10 estudantes**. Em seguida, o programa deve calcular
+a média $M = (N1 + N2)/2$ de cada aluno e verificar se ela é maior ou igual a
+6. A variável `status` recebe `"aprovado"` ou `"reprovado"`. Por fim, o
+programa escreve o nome, a média e o status de cada aluno.
+
+| Variáveis de entrada | Variáveis de saída |
+|---|---|
+| `nome` (10), `N1` (10), `N2` (10) | `nome` (10), `M` (10), `status` (10) |
+
+Entregue também o **fluxograma**.
+
+## Para treinar
+
+1. Leia um vetor de 8 temperaturas e imprima-o na **ordem inversa**.
+2. Leia um vetor de 10 números inteiros e imprima o **maior** e o **menor**
+   valor.
+3. Leia um vetor de 5 preços e aplique um desconto de 10% em todos,
+   imprimindo os novos preços.

@@ -1,0 +1,194 @@
+# Estruturas de repetição: `while`
+
+::: {.callout-note title="Nesta aula"}
+- Fluxograma com repetição;
+- Comando `while` em C++.
+:::
+
+## Por que repetir?
+
+Na estrutura `if`–`else`, depois de executar um dos blocos, o programa segue
+seu fluxo sequencial. Há situações, porém, em que um bloco precisa ser
+executado **várias vezes**:
+
+- **Exemplo 1**: o usuário quer calcular a raiz quadrada de vários números
+  positivos digitados em sequência. O cálculo deve se repetir até que um número
+  negativo seja digitado.
+- **Exemplo 2**: o professor quer obter o conceito de todos os alunos de uma
+  turma. A verificação de frequência e média deve se repetir quantas vezes o
+  professor desejar.
+
+Para isso usamos as **estruturas de repetição** (também chamadas de laços ou
+*loops*).
+
+## Fluxograma com repetição
+
+Uma estratégia de repetição é executar um bloco **enquanto** uma condição for
+atendida:
+
+```{mermaid}
+flowchart TD
+  B1["Bloco de comandos 1"] --> T{condicao}
+  T -- V --> B2["Bloco de comandos 2"]
+  B2 --> T
+  T -- F --> B3["Bloco de comandos 3"]
+```
+
+- O bloco 2 é executado **sempre** que o teste da condição resultar
+  verdadeiro; depois dele, a condição é testada **de novo**;
+- Quando o teste resultar falso, o fluxo segue para o bloco 3;
+- A condição é o **critério de parada** do laço.
+
+## Exemplo 1: raiz quadrada de vários números
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"N"/]
+  B --> T{"N >= 0"}
+  T -- V --> C["R ← sqrt(N)"]
+  C --> D[\"R"\]
+  D --> E[/"N"/]
+  E --> T
+  T -- F --> Z([Fim])
+```
+
+1. Lê-se o primeiro número (N);
+2. Se N for positivo (`N >= 0`), calcula-se a raiz, guardada em R;
+3. Apresenta-se R;
+4. Lê-se **um novo número** N, que volta para o teste;
+5. Quando um número negativo for digitado, o algoritmo termina.
+
+## O comando `while`
+
+```cpp
+while (condicao)
+{
+	// bloco de comandos 2: repetido enquanto a condicao for verdadeira
+}
+```
+
+Assim como no `if`, a condição pode ser qualquer expressão que resulte em
+verdadeiro ou falso, usando operadores aritméticos, relacionais e/ou lógicos.
+
+**Complete o programa** do exemplo 1:
+
+```cpp
+#include <iostream>
+#include ___________
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	________________;
+
+	cout << "Calculo da raiz quadrada " << endl << endl;
+	cout << "Digite um numero: ";
+	________________;
+
+	_________ (_______)
+	{
+		____________;
+
+		cout << "Raiz quadrada de " << ____ << " = " << _____ << endl << endl;
+
+		cout << "Digite um numero: ";
+		___________;
+	}
+
+	cout << "O numero nao possui raiz real." << endl;
+	return 0;
+}
+```
+
+::: {.callout-caution collapse="true" title="Ver uma solução"}
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float N, R;
+
+	cout << "Calculo da raiz quadrada " << endl << endl;
+	cout << "Digite um numero: ";
+	cin >> N;
+
+	while (N >= 0)
+	{
+		R = sqrt(N);
+
+		cout << "Raiz quadrada de " << N << " = " << R << endl << endl;
+
+		cout << "Digite um numero: ";
+		cin >> N;
+	}
+
+	cout << "O numero nao possui raiz real." << endl;
+	return 0;
+}
+```
+:::
+
+::: {.callout-warning title="Laço infinito"}
+Se nada dentro do laço alterar a variável testada na condição, ela será
+verdadeira para sempre e o programa nunca termina. No exemplo, a leitura de um
+novo `N` dentro do `while` é o que permite sair do laço.
+:::
+
+## Exemplo 2: conceito de vários alunos
+
+Para cada aluno, devem ser lidos a frequência (F) e duas notas (N1, N2). O
+aluno é aprovado com frequência maior ou igual a 75 **e** média maior ou igual
+a 6. O bloco a ser repetido para cada aluno é:
+
+```{mermaid}
+flowchart TD
+  B[/"F, N1, N2"/] --> C["M ← (N1 + N2)/2"]
+  C --> D{"(F >= 75) E (M >= 6)"}
+  D -- V --> AP["C ← aprovado"]
+  D -- F --> R["C ← reprovado"]
+  AP --> J((" "))
+  R --> J
+  J --> S[\"M, C"\]
+```
+
+O **critério de parada** pode ser definido pelo programador. Aqui, usaremos o
+**nome** digitado pelo professor: enquanto o nome for diferente de `"fim"`, o
+bloco é executado; depois, pede-se outro nome.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> N[/"Nome"/]
+  N --> T{"Nome != fim"}
+  T -- V --> BL["Bloco<br/>(leitura, média e conceito)"]
+  BL --> N2[/"Nome"/]
+  N2 --> T
+  T -- F --> Z([Fim])
+```
+
+::: {.callout-tip}
+Não se esqueça de **avisar o usuário** sobre o critério de parada, por
+exemplo: `Digite o nome do aluno (digite fim para finalizar):`.
+:::
+
+## Atividade proposta
+
+Faça um programa em C++ para que o professor consiga obter o conceito de
+diversos alunos de uma turma, usando os fluxogramas acima e a estrutura
+`while`. Use mensagens para deixar claro ao usuário:
+
+- o que o programa faz;
+- qual é o critério de parada;
+- qual o intervalo permitido para cada variável (F entre 0 e 100, notas entre
+  0 e 10 etc.).
+
+## Para treinar
+
+1. Leia números inteiros até que o usuário digite `0` e, ao final, mostre a
+   **soma** dos números digitados.
+2. Leia a temperatura de um tanque repetidamente, enquanto ela estiver abaixo
+   de 100 °C. Quando atingir ou ultrapassar 100 °C, imprima `Desligar
+   aquecedor`.
+3. Modifique o exemplo 1 para contar **quantos** números tiveram a raiz
+   calculada.

@@ -1,0 +1,146 @@
+# Hardware
+
+::: {.callout-note title="Nesta aula"}
+- Funcionamento de um computador;
+- Dispositivos de hardware;
+- CPU;
+- Memórias.
+:::
+
+## Sistema computacional
+
+Um **sistema** é um conjunto de partes coordenadas que trabalham para realizar
+uma determinada tarefa, formando um todo organizado e complexo.
+
+O funcionamento de um computador segue três etapas:
+
+```{mermaid}
+flowchart LR
+  E["Entrada<br/>teclado, mouse, sensores"] --> P["Processamento<br/>cálculos e instruções"] --> S["Saída<br/>tela, impressora, atuadores"]
+```
+
+1. Os **dados** são inseridos pelas unidades de entrada (digitar no teclado,
+   movimentar o mouse, ler um sensor);
+2. Os dados são **processados** por meio de cálculos e da execução de
+   instruções;
+3. Terminado o processamento, o computador entrega um resultado, chamado de
+   **saída** (informação).
+
+O sistema computacional é um conjunto de dispositivos eletrônicos
+(**hardware**) capazes de processar dados de acordo com um programa
+(**software**). O principal software é o **sistema operacional** (por exemplo,
+Windows e Linux), pois é ele que "dá vida" ao hardware e fornece as bases para a
+execução dos demais programas.
+
+## Hardware
+
+O **hardware** é a parte física do computador. Ele é composto por dispositivos
+eletrônicos — transistores (circuitos integrados), capacitores, indutores,
+resistores, condutores etc. — que fornecem capacidade de computação e permitem
+a troca de dados com outros dispositivos elétricos e mecânicos (tela,
+impressora, teclado, sensores, motores, inversores etc.).
+
+```{mermaid}
+flowchart LR
+  ENT["1. Entrada"] --> BUS
+  CPU["3. CPU"] <--> BUS(("4. Barramento"))
+  RAM["5. Memória primária"] <--> BUS
+  HD["6. Memória secundária"] <--> BUS
+  BUS --> SAI["2. Saída"]
+```
+
+1. **Dispositivo de entrada**: teclado, mouse, *touchscreen*, scanner;
+2. **Dispositivo de saída**: tela, impressora, projetor;
+3. **Processador (CPU)**: realiza as tarefas, cálculos e instruções descritas
+   por um software;
+4. **Barramento**: via de comunicação interna, que permite a troca de dados
+   entre os componentes;
+5. **Memória primária (principal)**: memória de acesso rápido, que armazena uma
+   informação em um dado momento para ser usada pelo processador;
+6. **Memória secundária (de massa)**: destinada ao armazenamento permanente de
+   arquivos.
+
+## Unidade Central de Processamento (CPU)
+
+A CPU (*Central Processing Unit*) é o componente responsável pela manipulação
+(processamento) dos dados. Nela se encontram:
+
+- a **Unidade de Controle (UC)**, que coordena todas as atividades do sistema;
+- a **Unidade Lógica e Aritmética (ULA)**, que realiza as operações de cálculo.
+
+## Memórias
+
+Durante o processamento, a CPU precisa armazenar os dados que estão sendo
+manipulados. Esse armazenamento é feito na **memória principal** (RAM), rápida
+e de fácil acesso para a CPU. Os demais dados, que não estão em uso no momento,
+ficam na **memória secundária** (HD, SSD), mais lenta, porém com grande
+capacidade.
+
+### Memória RAM
+
+*Random Access Memory* — memória de acesso aleatório:
+
+- Permite operações de **leitura e escrita**;
+- É **volátil**: seu conteúdo é perdido quando a energia é desligada;
+- Armazena programas e dados durante o processamento;
+- Fica instalada na placa-mãe.
+
+A quantidade de RAM afeta o **desempenho** do sistema, mas não a velocidade de
+processamento (que é determinada pela CPU). Com mais memória, o computador pode
+usar programas e arquivos maiores, e quanto mais do programa couber na memória,
+mais rápida será sua execução.
+
+### Memória cache
+
+As CPUs são muito mais rápidas que a memória RAM e ficam esperando enquanto os
+dados são buscados. Para reduzir esse problema, coloca-se um bloco de memória
+muito rápida entre a CPU e a memória principal: a **memória cache**.
+
+```{mermaid}
+flowchart LR
+  CPU <--> C["Cache"] <--> RAM["Memória principal"]
+```
+
+A CPU guarda no cache os dados usados recentemente e as instruções das próximas
+posições de memória. Assim, se eles forem solicitados de novo, não é preciso
+buscá-los na RAM — **economia de tempo**. O cache é organizado em níveis:
+
+| Nível | Característica | Capacidade típica |
+|---|---|---|
+| L1 | Primeiro a ser acessado; montado no chip da CPU | 8 KB a 128 KB |
+| L2 | Acessado se o dado não estiver em L1; no chip da CPU | 64 KB a 2 MB |
+| L3 | Último antes da RAM; junto à CPU | alguns MB |
+
+## Memórias secundárias
+
+São os dispositivos de armazenamento de **longo prazo**. Armazenam grande
+quantidade de dados e são **não voláteis** (não perdem o conteúdo ao desligar).
+
+Meios magnéticos
+: fitas, disquetes e **discos rígidos (HD)**. Um cabeçote com eletroímã
+  magnetiza o meio com polaridade positiva ou negativa, conforme o dado a ser
+  gravado (0 ou 1). Nos HDs, quanto maior a rotação do disco (5400 a 7200 rpm),
+  maior a velocidade de acesso.
+
+Meios ópticos
+: **CD, DVD, Blu-ray**. Os dados são lidos por um raio laser. No CD-ROM, os
+  dados ficam gravados como cavidades (*pits*) e áreas planas (*lands*) na
+  camada plástica, que refletem a luz de forma diferente. Um CD armazena até
+  700 MB (80 minutos de áudio).
+
+Meios eletrônicos
+: memórias **Flash**: cartões de memória, pendrives e **SSDs**. Gravam e
+  regravam dados por sinais elétricos em transistores, consomem pouca energia,
+  ocupam pouco espaço e têm menor tempo de acesso que os HDs.
+
+## Para treinar
+
+1. Classifique como **entrada**, **saída** ou **entrada e saída**: teclado,
+   monitor, tela *touchscreen*, sensor de temperatura, motor, impressora,
+   pendrive.
+2. Qual a diferença entre a UC e a ULA?
+3. Por que a memória RAM é chamada de volátil? Cite um exemplo de memória não
+   volátil.
+4. Explique, com suas palavras, para que serve a memória cache.
+5. Compare HD e SSD quanto a velocidade, consumo de energia e princípio de
+   funcionamento.

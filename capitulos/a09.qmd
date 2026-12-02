@@ -1,0 +1,213 @@
+# Operadores aritméticos e funções matemáticas
+
+::: {.callout-note title="Nesta aula"}
+- Operadores aritméticos em C++;
+- Funções matemáticas da biblioteca `<cmath>`.
+:::
+
+## Operadores aritméticos
+
+Os operadores aritméticos permitem escrever expressões matemáticas no código.
+O C++ tem os operadores básicos da matemática e também o operador **resto da
+divisão**, que não existe na matemática escolar.
+
+| Operador | Ação |
+|---|---|
+| `+` | Soma |
+| `-` | Subtração |
+| `*` | Multiplicação |
+| `/` | Divisão |
+| `%` | Resto da divisão entre dois números **inteiros** |
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	int a, b;
+
+	cout << "Digite a: ";
+	cin >> a;
+	cout << "Digite b: ";
+	cin >> b;
+
+	cout << "a + b = " << a + b << endl;
+	cout << "a - b = " << a - b << endl;
+	cout << "a * b = " << a * b << endl;
+	cout << "a / b = " << a / b << endl;	// divisao inteira!
+	cout << "a % b = " << a % b << endl;	// resto da divisao
+
+	return 0;
+}
+```
+
+::: {.callout-warning title="Cuidado com a divisão"}
+Quando os **dois** operandos são inteiros (`int`), o C++ faz a **divisão
+inteira**: `7 / 2` resulta em `3`, e não `3.5`. Para obter o resultado com
+casas decimais, declare as variáveis como `float` (ou escreva `7.0 / 2`).
+:::
+
+::: {.callout-warning title="O operador %"}
+O resto da divisão só se aplica a **números inteiros**: `7 % 2` resulta em `1`.
+Usar `%` com variáveis `float` gera erro de compilação.
+:::
+
+## Funções matemáticas
+
+Todo compilador C++ possui uma biblioteca de funções que realizam as tarefas
+matemáticas mais comuns: potência, raiz quadrada, seno, cosseno etc. Neste
+curso, usamos a biblioteca `<cmath>`:
+
+```cpp
+#include <cmath>
+```
+
+| Função | Sintaxe | Ação |
+|---|---|---|
+| Potência | `pow(x, y)` | Calcula $x^y$ |
+| Raiz quadrada | `sqrt(x)` | Calcula $\sqrt{x}$ |
+| Arredondar para baixo | `floor(x)` | Inteiro inferior mais próximo |
+| Arredondar para cima | `ceil(x)` | Inteiro superior mais próximo |
+| Seno, cosseno, tangente | `sin(x)`, `cos(x)`, `tan(x)` | Ângulo `x` em **radianos** |
+| Módulo | `fabs(x)` | Valor absoluto $|x|$ |
+
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float x = 7.6;
+
+	cout << "pow(2, 10) = " << pow(2, 10) << endl;
+	cout << "sqrt(81) = " << sqrt(81) << endl;
+	cout << "floor(7.6) = " << floor(x) << endl;	// arredonda para baixo
+	cout << "ceil(7.6) = " << ceil(x) << endl;	// arredonda para cima
+
+	return 0;
+}
+```
+
+### Exemplo: seno e cosseno
+
+As funções trigonométricas recebem o ângulo em **radianos**. Para converter de
+graus: $\text{rad} = \dfrac{\text{graus} \cdot \pi}{180}$.
+
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float ang_graus, ang_rad, pi, cosseno, seno;
+
+	cout << "Digite um angulo em graus: ";
+	cin >> ang_graus;
+
+	pi = 3.1415926535897;
+	ang_rad = (ang_graus*pi)/180;
+
+	cosseno = cos(ang_rad);
+	seno = sin(ang_rad);
+
+	cout << "Cosseno de " << ang_graus << " eh " << cosseno << endl;
+	cout << "Seno de " << ang_graus << " eh " << seno << endl;
+
+	return 0;
+}
+```
+
+## Exemplo: média de quatro notas
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D[\"M"\]
+  D --> E([Fim])
+```
+
+**Complete o programa** a partir do fluxograma:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float ________; // Declare as variaveis
+
+	cout << "Digite a nota 1 do aluno: ";
+	_______; // Leia a nota 1
+
+	cout << "Digite a nota 2 do aluno: ";
+	_______; // Leia a nota 2
+
+	cout << "Digite a nota 3 do aluno: ";
+	_______; // Leia a nota 3
+
+	cout << "Digite a nota 4 do aluno: ";
+	_______; // Leia a nota 4
+
+	________________________; // Digite a operacao
+
+	cout << "Media do aluno = " << _____ << endl; // Apresente a variavel de saida
+
+	return 0;
+}
+```
+
+::: {.callout-caution collapse="true" title="Ver uma solução"}
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	float N1, N2, N3, N4, M;
+
+	cout << "Digite a nota 1 do aluno: ";
+	cin >> N1;
+	cout << "Digite a nota 2 do aluno: ";
+	cin >> N2;
+	cout << "Digite a nota 3 do aluno: ";
+	cin >> N3;
+	cout << "Digite a nota 4 do aluno: ";
+	cin >> N4;
+
+	M = (N1 + N2 + N3 + N4)/4;
+
+	cout << "Media do aluno = " << M << endl;
+
+	return 0;
+}
+```
+Repare nos **parênteses**: sem eles, `N1 + N2 + N3 + N4/4` dividiria apenas
+`N4` por 4.
+:::
+
+## Atividade proposta
+
+Faça um programa em C++ que calcula a velocidade média de um veículo, em km/h,
+em uma rodovia:
+
+1. Leia a distância percorrida em metros (D) e o tempo em segundos (T);
+2. Calcule $V_m = 3{,}6 \cdot \dfrac{D}{T}$;
+3. Apresente a velocidade média.
+
+## Para treinar
+
+Para cada exercício, faça o fluxograma e o programa.
+
+1. Leia uma medida em polegadas (P) e apresente o valor em centímetros
+   ($C = 2{,}54 \cdot P$).
+2. Leia as dimensões de um retângulo (B e H) e calcule a área ($A = B \cdot H$)
+   e o perímetro ($P = 2B + 2H$).
+3. Leia o diâmetro $d$ de um círculo e calcule o raio ($r = d/2$), o comprimento
+   da circunferência ($C = 2\pi r$) e a área ($A = \pi r^2$). Use `pow` para o
+   quadrado.
+4. Leia os catetos $c_1$ e $c_2$ de um triângulo retângulo e calcule a hipotenusa
+   $h = \sqrt{c_1^2 + c_2^2}$. Use `sqrt` e `pow`.

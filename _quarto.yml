@@ -1,0 +1,69 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "BTVPROG"
+  subtitle: "Programação — algoritmos, fluxogramas e C++"
+  date: "02/12/2026"
+  search: true
+  chapters:
+    - index.qmd
+    - capitulos/apresentacao.qmd
+    - part: "Fundamentos de informática"
+      chapters:
+        - capitulos/a01.qmd
+        - capitulos/a02.qmd
+        - capitulos/a03.qmd
+    - part: "Algoritmos e fluxogramas"
+      chapters:
+        - capitulos/a04.qmd
+        - capitulos/a05.qmd
+        - capitulos/a06.qmd
+    - part: "Primeiros programas em C++"
+      chapters:
+        - capitulos/a07.qmd
+        - capitulos/a08.qmd
+        - capitulos/a09.qmd
+    - part: "Estruturas de seleção"
+      chapters:
+        - capitulos/a10.qmd
+        - capitulos/a11.qmd
+        - capitulos/a12.qmd
+    - part: "Estruturas de repetição"
+      chapters:
+        - capitulos/a13.qmd
+        - capitulos/a14.qmd
+        - capitulos/a15.qmd
+    - part: "Vetores"
+      chapters:
+        - capitulos/a16.qmd
+        - capitulos/a17.qmd
+        - capitulos/a18.qmd
+    - part: "Funções e procedimentos"
+      chapters:
+        - capitulos/a19.qmd
+        - capitulos/a20.qmd
+        - capitulos/a21.qmd
+        - capitulos/a22.qmd
+    - part: "Arquivos"
+      chapters:
+        - capitulos/a23.qmd
+        - capitulos/a24.qmd
+  appendices:
+    - capitulos/referencia.qmd
+    - capitulos/referencias.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    page-navigation: true
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    toc: true
+    number-sections: true
+
+lang: pt-BR

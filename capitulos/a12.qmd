@@ -1,0 +1,175 @@
+# Estruturas de seleção III
+
+::: {.callout-note title="Nesta aula"}
+- Estruturas de seleção com operadores lógicos `&&` (E) e `||` (OU).
+:::
+
+## Exemplo 1: operador E (`&&`)
+
+Retomando o problema da aula anterior — aprovação com `F >= 75` **e**
+`M >= 6` —, analise a tabela:
+
+| F >= 75 | M >= 6 | Aprovado? |
+|---|---|---|
+| Falso | Falso | Falso |
+| Falso | Verdadeiro | Falso |
+| Verdadeiro | Falso | Falso |
+| Verdadeiro | Verdadeiro | **Verdadeiro** |
+
+É exatamente a tabela-verdade do operador **E**. Assim, em vez de usar a
+estrutura aninhada, podemos fazer **um único teste**: `(F >= 75) E (M >= 6)`.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"F, N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D{"(F >= 75) E (M >= 6)"}
+  D -- V --> AP["C ← aprovado"]
+  D -- F --> R["C ← reprovado"]
+  AP --> J((" "))
+  R --> J
+  J --> S[\"M, C"\]
+  S --> Z([Fim])
+```
+
+Em C++, o operador lógico **E** é escrito `&&`:
+
+```cpp
+if ((F >= 75) && (M >= 6))
+```
+
+**Complete o programa**:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	// Declare as variaveis
+	float _______________;
+	string ______________;
+
+	// Leitura das variaveis de entrada
+	cout << "Digite a frequencia do aluno: ";
+	cin >> ____;
+
+	cout << "Digite a nota 1 do aluno: ";
+	cin >> ____;
+
+	cout << "Digite a nota 2 do aluno: ";
+	cin >> ____;
+
+	cout << "Digite a nota 3 do aluno: ";
+	cin >> ____;
+
+	cout << "Digite a nota 4 do aluno: ";
+	cin >> ____;
+
+	// Calculo da media aritmetica
+	__________________;
+
+	______ (_____________________)
+	{
+		____________;
+	}
+	______
+	{
+		____________;
+	}
+
+	cout << "Media do aluno = " << ______ << endl;
+	cout << "Conceito do aluno = " << ______ << endl;
+
+	return 0;
+}
+```
+
+## Exemplo 2: operador OU (`||`)
+
+Manutenção preventiva após 10.000 km **ou** 6 meses:
+
+| Q >= 10000 | T >= 6 | Manutenção? |
+|---|---|---|
+| Falso | Falso | **Falso** |
+| Falso | Verdadeiro | Verdadeiro |
+| Verdadeiro | Falso | Verdadeiro |
+| Verdadeiro | Verdadeiro | Verdadeiro |
+
+É a tabela-verdade do operador **OU**. O teste fica:
+`(Q >= 10000) OU (T >= 6)`.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"Q, T"/]
+  B --> D{"(Q >= 10000) OU (T >= 6)"}
+  D -- V --> S1["M ← sim"]
+  D -- F --> S2["M ← não"]
+  S1 --> J((" "))
+  S2 --> J
+  J --> S[\"M"\]
+  S --> Z([Fim])
+```
+
+Em C++, o operador lógico **OU** é escrito `||` (duas barras verticais):
+
+```cpp
+if ((Q >= 10000) || (T >= 6))
+```
+
+**Complete o programa**:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	// Declare as variaveis
+	float ____________;
+	string _____;
+
+	// Leitura das variaveis de entrada
+	cout << "Digite a quilometragem: ";
+	cin >> ______;
+
+	cout << "Digite o tempo decorrido apos a compra (em meses): ";
+	cin >> ______;
+
+	if ( ___________________ )
+	{
+		_______________;
+	}
+	else
+	{
+		_______________;
+	}
+
+	cout << "Status de manutencao = " << ____ << endl;
+
+	return 0;
+}
+```
+
+## Resumo dos operadores lógicos
+
+| Lógica | C++ | Resultado verdadeiro quando… |
+|---|---|---|
+| E | `&&` | **todos** os testes são verdadeiros |
+| OU | `\|\|` | **pelo menos um** teste é verdadeiro |
+| NÃO | `!` | o teste é falso (inverte o resultado) |
+
+Assim como nos fluxogramas, o `&&` tem prioridade sobre o `||`. Na dúvida, use
+parênteses.
+
+## Para treinar
+
+1. Leia a idade de uma pessoa e informe se ela pode votar de forma
+   **obrigatória** (18 a 70 anos), **facultativa** (16 e 17 anos ou mais de 70)
+   ou **não pode votar**.
+2. Leia a velocidade média de um veículo e calcule os pontos na CNH (tabela da
+   [Aula 6](a06.qmd)) usando `&&` para montar cada faixa.
+3. Um alarme de uma máquina deve tocar se a temperatura passar de 90 °C **ou**
+   se a pressão passar de 8 bar. Faça o programa.

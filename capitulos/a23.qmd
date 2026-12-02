@@ -1,0 +1,280 @@
+# Arquivos I: escrita
+
+::: {.callout-note title="Nesta aula"}
+- Biblioteca `<fstream>`;
+- Abertura de arquivos;
+- Escrita de frases e variáveis em arquivo.
+:::
+
+## Arquivos
+
+Um **arquivo** é, de modo abstrato, uma coleção de bytes armazenada em um
+dispositivo de **armazenamento secundário** (HD, SSD, pendrive). Ao contrário
+das variáveis, que somem quando o programa termina, os dados de um arquivo
+**permanecem** gravados.
+
+O C++ possui um conjunto de recursos para **criar, escrever e ler** arquivos,
+qualquer que seja o tipo de dado armazenado (`string`, `float`, `int`, `char`…).
+Neste curso, trabalharemos com arquivos de **texto** (`.txt`).
+
+## A biblioteca `<fstream>`
+
+Para trabalhar com arquivos, inclua a biblioteca `<fstream>` (*file stream*,
+fluxo de arquivo). Ela oferece três classes:
+
+| Classe | Uso |
+|---|---|
+| `ofstream` | **escrita** em arquivo (*output*) — cria o arquivo se ele não existir |
+| `ifstream` | **leitura** de arquivo (*input*) |
+| `fstream` | leitura **e** escrita |
+
+## Abrindo um arquivo
+
+O programa abaixo usa um procedimento `ESCREVE_ARQ`, sem dados de entrada,
+para manipular um arquivo de texto:
+
+```cpp
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+void ESCREVE_ARQ()
+{
+	ofstream arquivo1;		// cria o objeto arquivo1
+
+	arquivo1.open("Teste1.txt");	// abre (ou cria) o arquivo
+
+	if (arquivo1)
+	{
+		cout << "Vamos imprimir" << endl;
+
+		arquivo1 << "BTVPROG - Aula Arquivos" << endl;
+
+		cout << "Impressao concluida" << endl;
+
+		arquivo1.close();	// fecha o arquivo
+	}
+	else
+	{
+		cout << "Erro ao abrir o arquivo";
+	}
+}
+
+int main(int argc, char** argv) {
+
+	ESCREVE_ARQ();
+
+	return 0;
+}
+```
+
+- A classe `ofstream` cria um **objeto** chamado `arquivo1`;
+- Os métodos `.open()` e `.close()` **abrem** e **fecham** o arquivo indicado
+  entre parênteses. Sem um caminho completo, o arquivo fica na **mesma pasta do
+  projeto**;
+- Depois de abrir, é importante **verificar** se o arquivo foi realmente aberto
+  (o nome pode estar errado, a pasta pode não existir…). Para isso, usa-se um
+  `if`–`else`:
+
+```cpp
+if (arquivo1)
+{
+	// Avisar que o arquivo foi aberto
+	// Realizar as operacoes
+	// Fechar o arquivo
+}
+else
+{
+	// Avisar que o arquivo nao foi aberto
+}
+```
+
+::: {.callout-warning title="fstream e arquivos inexistentes"}
+Com `fstream` (leitura **e** escrita), `open("arquivo.txt")` **falha** se o
+arquivo ainda não existir. Para criar um arquivo novo, use `ofstream` — ou
+`fstream` com o modo `ios::out` ou `ios::app`:
+`arquivo1.open("Teste1.txt", ios::out);`
+:::
+
+## Escrevendo no arquivo
+
+Para escrever uma frase na **tela**, usamos `cout`:
+
+```cpp
+cout << "Vamos imprimir!" << endl;
+```
+
+Para escrever no **arquivo**, o formato é o mesmo — basta trocar `cout` pelo
+nome do objeto:
+
+```cpp
+arquivo1 << "BTVPROG - Aula Arquivos" << endl;
+```
+
+O mesmo vale para variáveis:
+
+```cpp
+cout << "Nome: " << nome << endl;		// na tela
+arquivo1 << "Nome: " << nome << endl;		// no arquivo
+arquivo1 << "Nota: " << nota << endl;
+```
+
+### Substituir ou acrescentar?
+
+Por padrão, ao abrir o arquivo para escrita, o conteúdo anterior é **apagado**
+e substituído pelo novo. Para **acrescentar** o novo conteúdo ao final,
+mantendo o que já existia, use o modo `ios::app` (*append*):
+
+```cpp
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+void ESCREVE_ARQ()
+{
+	ofstream arquivo1;
+	string nome;
+	float nota;
+
+	cout << "Nome: ";
+	cin >> nome;
+
+	cout << "Nota: ";
+	cin >> nota;
+
+	arquivo1.open("Teste1.txt", ios::app);
+
+	if (arquivo1)
+	{
+		arquivo1 << "Nome: " << nome << endl;
+		arquivo1 << "Nota: " << nota << endl;
+
+		cout << "Impressao concluida" << endl;
+		arquivo1.close();
+	}
+	else
+	{
+		cout << "Erro ao abrir o arquivo";
+	}
+}
+
+int main(int argc, char** argv) {
+
+	ESCREVE_ARQ();
+
+	return 0;
+}
+```
+
+Execute o programa várias vezes e abra o `Teste1.txt` na pasta do projeto: os
+dados de cada execução ficam acumulados.
+
+## Exemplo completo: notas da turma em arquivo
+
+### Parte 1 — procedimento `DADOS`
+
+Lê o nome e duas notas dos alunos e guarda nos vetores `nome`, `nota1` e
+`nota2` (passados por referência).
+
+```cpp
+void DADOS(vector <string> &nome, vector <float> &nota1, vector <float> &nota2)
+{
+	int i;
+	for (i=0; i<nome.size(); i++)
+	{
+		cout << "Nome do aluno: ";
+		cin >> nome[i];
+		cout << "Nota 1: ";
+		cin >> nota1[i];
+		cout << "Nota 2: ";
+		cin >> nota2[i];
+	}
+}
+```
+
+### Parte 2 — procedimento `CALCULA`
+
+Calcula a média das duas notas de cada aluno (vetor `media`) e determina o
+conceito (vetor `conceito`).
+
+```cpp
+void CALCULA(vector <float> nota1, vector <float> nota2,
+             vector <float> &media, vector <string> &conceito)
+{
+	int i;
+	for (i=0; i<nota1.size(); i++)
+	{
+		media[i] = (nota1[i] + nota2[i])/2;
+
+		if (media[i] >= 6)
+		{
+			conceito[i] = "Aprovado";
+		}
+		else
+		{
+			conceito[i] = "Reprovado";
+		}
+	}
+}
+```
+
+### Parte 3 — programa principal
+
+Chama os procedimentos para preencher os 5 vetores (`aluno`, `n1`, `n2`, `med`
+e `status`), todos de dimensão 5, e, no final, chama um procedimento para
+escrever em arquivo os vetores `aluno`, `med` e `status`.
+
+```cpp
+int main(int argc, char** argv) {
+
+	vector <string> aluno(5), status(5);
+	vector <float> n1(5), n2(5), med(5);
+
+	DADOS(aluno, n1, n2);
+	CALCULA(n1, n2, med, status);
+	ESCREVE_ARQ(aluno, med, status);
+
+	return 0;
+}
+```
+
+### Parte 4 — procedimento `ESCREVE_ARQ`
+
+Abre um arquivo e escreve o nome, a média e o conceito de cada aluno — **uma
+linha por aluno**, com os campos separados por **tabulação** (`"\t"`).
+
+**Complete o procedimento**:
+
+```cpp
+void ESCREVE_ARQ(________________, ___________________, ___________________)
+{
+	ofstream arquivo1;
+	______________________________; // abra o arquivo
+
+	if (__________________)
+	{
+		// Complete o programa que imprime o nome, a media e o conceito no arquivo
+
+
+		cout << "Impressao concluida!" << endl;
+		______________________; // feche o arquivo
+	}
+	else
+	{
+		cout << "Erro ao abrir o arquivo";
+	}
+}
+```
+
+```{mermaid}
+flowchart LR
+  D["DADOS<br/>&nome, &nota1, &nota2"] --> C["CALCULA<br/>nota1, nota2 → &media, &conceito"] --> E["ESCREVE_ARQ<br/>nome, media, conceito"]
+```
+
+## Para treinar
+
+1. Faça um programa que leia 5 temperaturas e as grave, uma por linha, em um
+   arquivo `temperaturas.txt`.
+2. Modifique o exercício 1 para acrescentar (`ios::app`) as novas leituras ao
+   final do arquivo, junto com um cabeçalho `Nova medicao`.
+3. Grave em um arquivo a tabuada de um número digitado pelo usuário.

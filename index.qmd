@@ -1,0 +1,42 @@
+# Programação {.unnumbered}
+
+Este livro reúne o conteúdo das aulas de **Programação** (BTVPROG), do
+Técnico em Automação Industrial integrado ao Ensino Médio do IFSP. O objetivo
+da disciplina é desenvolver habilidades de programação em uma linguagem de alto
+nível — **C++** — voltadas a aplicações industriais, passando por algoritmos,
+fluxogramas e uso de compiladores.
+
+## Como este livro funciona
+
+- Cada capítulo corresponde a uma **aula** (Aula 1 a Aula 24), na mesma ordem
+  em que o conteúdo é apresentado em sala.
+- As aulas estão agrupadas em partes: fundamentos de informática, algoritmos e
+  fluxogramas, C++ básico, seleção, repetição, vetores, funções e
+  procedimentos e, por fim, arquivos.
+- Os capítulos trazem a teoria, **fluxogramas**, **programas de exemplo** em C++
+  e, ao final, as seções:
+  - **Atividade proposta** — o trabalho da aula (entregue pelo Moodle);
+  - **Para treinar** — exercícios extras, para fixação.
+- Programas com lacunas (`______`) são exercícios de **completar o código**,
+  feitos em sala junto com o professor.
+
+## Preparando o computador
+
+Os programas foram escritos para o **Dev-C++**, um ambiente gratuito para C e
+C++ no Windows (veja a [Aula 7](capitulos/a07.qmd)). Qualquer outro compilador
+C++ moderno também funciona, por exemplo:
+
+- **Code::Blocks** ou **Visual Studio Code** com o compilador `g++` instalado;
+- compiladores on-line, como o [OnlineGDB](https://www.onlinegdb.com/) — útil
+  para testar um programa no celular ou fora do laboratório.
+
+::: {.callout-tip title="Dica"}
+Copie os exemplos com o botão que aparece no canto do bloco de código, cole no
+Dev-C++, compile (**F9**) e execute (**F10**). Depois, altere o programa e veja
+o que acontece: é a melhor forma de aprender.
+:::
+
+## Créditos
+
+Conteúdo baseado nas apresentações de aula da disciplina BTVPROG, elaboradas
+pelo Prof. Eduardo Luis Goldoni (IFSP).

@@ -1,0 +1,321 @@
+# Arquivos II: leitura
+
+::: {.callout-note title="Nesta aula"}
+- Leitura de variáveis de um arquivo;
+- Leitura de vetores de um arquivo;
+- Programa completo: lê `Dados.txt` e grava `Resultado.txt`.
+:::
+
+## Lendo dados de um arquivo
+
+No exemplo da aula anterior, os dados eram digitados pelo usuário. Mas eles
+podem estar guardados em um arquivo de texto, organizado de forma que o C++
+consiga lê-lo. Considere o arquivo `Dados.txt`, com o nome do aluno e suas duas
+notas em cada linha:
+
+```{.text filename="Dados.txt"}
+Fabricio	7.8	9.6
+Gabriela	7.4	7.1
+Humberto	5.1	6.5
+Rodrigo		3.6	8.5
+Valeria		7.4	4.5
+```
+
+Vamos ler essas informações e guardá-las nos vetores `nome`, `nota1` e
+`nota2`, evitando o trabalho de digitar tudo.
+
+::: {.callout-important}
+O arquivo `Dados.txt` deve estar na **mesma pasta** do projeto (onde está o
+`main.cpp`).
+:::
+
+## Abrindo o arquivo para leitura
+
+```cpp
+ifstream arquivo1;		// objeto para leitura
+
+string arq;
+arq = "Dados.txt";		// nome do arquivo, com a extensao
+
+arquivo1.open(arq.c_str());
+```
+
+- O nome do arquivo pode ser guardado em uma variável `string`. Não esqueça a
+  extensão `.txt`;
+- O método `.c_str()` converte a `string` para o formato aceito pelo `open` nas
+  versões mais antigas do C++ (como a padrão do Dev-C++). Em compiladores
+  modernos, `arquivo1.open(arq);` também funciona.
+
+## Lendo variáveis
+
+Para ler uma variável digitada pelo usuário, usamos `cin`:
+
+```cpp
+cin >> nome1;
+```
+
+Para ler do **arquivo**, o formato é o mesmo — troque `cin` pelo nome do objeto:
+
+```cpp
+arquivo1 >> nome2;
+```
+
+A leitura com `>>` separa os valores por **espaços, tabulações ou quebras de
+linha**. Assim, para ler a primeira linha inteira (nome e duas notas):
+
+```cpp
+arquivo1 >> nome >> nota1 >> nota2;
+```
+
+`nota1` e `nota2` devem estar declaradas como `float`.
+
+```cpp
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+void DADOS(){
+
+	string nome;
+	float nota1, nota2;
+
+	ifstream arquivo1;
+
+	string arq;
+	arq = "Dados.txt";
+
+	arquivo1.open(arq.c_str());
+
+	if (arquivo1)
+	{
+		cout << "Arquivo aberto com sucesso" << endl;
+
+		arquivo1 >> nome >> nota1 >> nota2;
+
+		cout << "Arquivo de dados lido!" << endl;
+		arquivo1.close();
+	}
+	else
+	{
+		cout << "Erro ao abrir o arquivo" << endl;
+	}
+	cout << "Nome: " << nome << endl;
+	cout << "Nota 1: " << nota1 << endl;
+	cout << "Nota 2: " << nota2 << endl;
+}
+
+int main(int argc, char** argv) {
+
+	DADOS();
+
+	return 0;
+}
+```
+
+## Lendo vetores
+
+Para ler **todas** as linhas e guardá-las em vetores, usamos um `for` com a
+variável de controle `i`. A cada iteração, uma linha é lida:
+
+```cpp
+for (i=0; i<nome.size(); i++)
+{
+	arquivo1 >> nome[i] >> nota1[i] >> nota2[i];
+}
+```
+
+`nome` deve ser um vetor `string` e `nota1`, `nota2` vetores `float`, todos
+com o tamanho adequado (5, neste exemplo).
+
+**Complete o programa**:
+
+```cpp
+#include <iostream>
+#include <fstream>
+#include <vector>
+using namespace std;
+
+void DADOS(){
+
+	vector <string> nome(5);
+	vector <float> nota1(5);
+	vector <float> nota2(5);
+	int i;
+
+	ifstream arquivo1;
+
+	string arq;
+	arq = "Dados.txt";
+
+	arquivo1.open(______________);
+
+	if (arquivo1)
+	{
+		cout << "Arquivo aberto com sucesso" << endl;
+
+		for (i=0; i<nome.size(); i++)
+		{
+			________________________________;
+		}
+
+		cout << "Arquivo de dados lido!" << endl;
+		arquivo1.close();
+	}
+	else
+	{
+		cout << "Erro ao abrir o arquivo" << endl;
+	}
+
+	for (i=0; i<nome.size(); i++)
+	{
+		cout << nome[i] << "\t" << nota1[i] << "\t" << nota2[i] << endl;
+	}
+}
+
+int main(int argc, char** argv) {
+
+	DADOS();
+
+	return 0;
+}
+```
+
+::: {.callout-tip title="E se eu não souber quantas linhas o arquivo tem?"}
+Use variáveis auxiliares, `push_back` e um `while` que repete enquanto a
+leitura der certo:
+
+```cpp
+vector <string> nome;
+vector <float> nota1, nota2;
+string n;
+float a, b;
+
+while (arquivo1 >> n >> a >> b)
+{
+	nome.push_back(n);
+	nota1.push_back(a);
+	nota2.push_back(b);
+}
+```
+:::
+
+## Programa completo
+
+Substituindo o procedimento `DADOS` da [Aula 23](a23.qmd) pelo código de
+leitura, os nomes e notas passam a ser lidos do arquivo `Dados.txt`. Depois dos
+cálculos, a média e o conceito são gravados no arquivo `Resultado.txt`.
+
+```{mermaid}
+flowchart LR
+  F1[("Dados.txt")] --> D["DADOS<br/>&nome, &nota1, &nota2"]
+  D --> C["CALCULA<br/>&media, &conceito"]
+  C --> E["ESCREVE_ARQ<br/>nome, media, conceito"]
+  E --> F2[("Resultado.txt")]
+```
+
+```cpp
+#include <iostream>
+#include <fstream>
+#include <vector>
+using namespace std;
+
+void DADOS(vector <string> &nome, vector <float> &nota1, vector <float> &nota2)
+{
+	int i;
+
+	ifstream arquivo1;
+
+	string arq;
+	arq = "Dados.txt";
+
+	arquivo1.open(arq.c_str());
+
+	if (arquivo1)
+	{
+		cout << "Arquivo aberto com sucesso" << endl;
+
+		for (i=0; i<nome.size(); i++)
+		{
+			arquivo1 >> nome[i] >> nota1[i] >> nota2[i];
+		}
+
+		cout << "Arquivo de dados lido!" << endl;
+		arquivo1.close();
+	}
+	else
+	{
+		cout << "Erro ao abrir o arquivo" << endl;
+	}
+}
+
+void CALCULA(vector <float> nota1, vector <float> nota2,
+             vector <float> &media, vector <string> &conceito)
+{
+	int i;
+	for (i=0; i<nota1.size(); i++)
+	{
+		media[i] = (nota1[i] + nota2[i])/2;
+
+		if (media[i] >= 6)
+		{
+			conceito[i] = "Aprovado";
+		}
+		else
+		{
+			conceito[i] = "Reprovado";
+		}
+	}
+}
+
+void ESCREVE_ARQ(vector <string> nome, vector <float> media, vector <string> conceito)
+{
+	ofstream arquivo2;
+	arquivo2.open("Resultado.txt");
+
+	if (arquivo2)
+	{
+		cout << "Arquivo Resultado aberto com sucesso" << endl;
+		int i;
+		for (i=0; i<nome.size(); i++)
+		{
+			arquivo2 << nome[i] << "\t" << media[i] << "\t" << conceito[i] << endl;
+		}
+		cout << "Impressao concluida!" << endl;
+		arquivo2.close();
+	}
+	else
+	{
+		cout << "Erro ao abrir o arquivo";
+	}
+}
+
+int main(int argc, char** argv) {
+
+	vector <string> aluno(5), status(5);
+	vector <float> n1(5), n2(5), med(5);
+
+	DADOS(aluno, n1, n2);
+	CALCULA(n1, n2, med, status);
+	ESCREVE_ARQ(aluno, med, status);
+
+	return 0;
+}
+```
+
+Resultado gravado em `Resultado.txt`:
+
+```{.text filename="Resultado.txt"}
+Fabricio	8.7	Aprovado
+Gabriela	7.25	Aprovado
+Humberto	5.8	Reprovado
+Rodrigo	6.05	Aprovado
+Valeria	5.95	Reprovado
+```
+
+## Para treinar
+
+1. Leia o arquivo `temperaturas.txt` (criado na aula anterior) e imprima a
+   média, a maior e a menor temperatura.
+2. Modifique o programa completo para ler um arquivo com **qualquer**
+   quantidade de alunos (use a dica do `while` com `push_back`).
+3. Grave em `Resultado.txt`, ao final, uma linha com a **média da turma**.

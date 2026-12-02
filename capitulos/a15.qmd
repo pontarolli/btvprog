@@ -1,0 +1,203 @@
+# Aplicações de estruturas de repetição
+
+::: {.callout-note title="Nesta aula"}
+- Comparação entre `for` e `while`;
+- Exemplos: contagem, fatorial e número primo.
+:::
+
+## `while` × `for`
+
+```{mermaid}
+flowchart LR
+  subgraph WHILE
+    direction TB
+    W1["Bloco 1"] --> WT{condicao}
+    WT -- V --> W2["Bloco 2"]
+    W2 --> WT
+    WT -- F --> W3["Bloco 3"]
+  end
+  subgraph FOR
+    direction TB
+    F1["Bloco 1"] --> FI["inicialização"]
+    FI --> FT{condicao}
+    FT -- V --> F2["Bloco 2"]
+    F2 --> FN["incremento"]
+    FN --> FT
+    FT -- F --> F3["Bloco 3"]
+  end
+```
+
+- Use `for` quando o **número de repetições** é conhecido (ou calculável);
+- Use `while` quando a repetição depende de uma **condição** que pode mudar a
+  qualquer momento (por exemplo, o usuário digitar `fim`).
+
+Todo `for` pode ser reescrito como `while`, e vice-versa.
+
+## Exemplo 1: contagem de 0 a N
+
+**Complete o programa** usando `for`; depois, refaça com `while`:
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	int ____;
+
+	cout << "Digite um numero N: ";
+	cin >> _____;
+
+	for (_____; _____; _____)
+	{
+		cout << ____ << endl;
+	}
+	return 0;
+}
+```
+
+## Exemplo 2: fatorial
+
+O **fatorial** de um número natural $n$, representado por $n!$, é a
+multiplicação do número por todos os seus antecessores até 1:
+
+$$
+n! = n \times (n-1) \times (n-2) \times \dots \times 1
+$$
+
+| | |
+|---|---|
+| $1!$ | $1$ |
+| $3!$ | $3 \times 2 \times 1 = 6$ |
+| $5!$ | $5 \times 4 \times 3 \times 2 \times 1 = 120$ |
+| $6!$ | $720$ |
+| $10!$ | $3\,628\,800$ |
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> N[/"n"/]
+  N --> F["fat ← 1"]
+  F --> IN["i ← n"]
+  IN --> T{"i >= 1"}
+  T -- V --> M["fat ← fat * i"]
+  M --> D["i ← i - 1"]
+  D --> T
+  T -- F --> S[\"fat"\]
+  S --> Z([Fim])
+```
+
+- Lê-se `n` (por exemplo, `n = 5`);
+- Inicia-se `fat` com 1 (elemento neutro da multiplicação);
+- Inicialização: `i = n`; condição: `i >= 1`; decremento: `i = i - 1`.
+
+| Iteração | i | fat |
+|---|---|---|
+| 1ª | 5 | 1 × 5 = 5 |
+| 2ª | 4 | 5 × 4 = 20 |
+| 3ª | 3 | 20 × 3 = 60 |
+| 4ª | 2 | 60 × 2 = 120 |
+| 5ª | 1 | 120 × 1 = 120 |
+
+**Complete o programa** usando `for`; depois, refaça com `while`:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	int ______;
+	float ______;
+	// double fat;
+	// long double fat;
+
+	cout << "Calculo do fatorial de um numero" << endl;
+	cout << "Digite um numero natural: ";
+	_____________;
+
+	_____________;
+	for (_____; _____; _____)
+	{
+		_____________;
+	}
+	cout << n << "! = " << _____ << endl;
+
+	return 0;
+}
+```
+
+::: {.callout-tip title="Números grandes"}
+O fatorial cresce muito rápido. Teste valores maiores de `n` e compare os
+resultados declarando `fat` como `float`, `double` e `long double`, que guardam
+números reais com cada vez mais precisão.
+:::
+
+## Exemplo 3: número primo
+
+Um **número primo** é um número natural maior que 1 que tem exatamente **dois
+divisores** positivos distintos: 1 e ele mesmo. Exemplos: 2, 3, 5, 7, 11, 13.
+
+Um número `i` é divisor de `N` se o resto da divisão de `N` por `i` é zero:
+`N % i == 0`. Para `N = 5`:
+
+| i | 5 % i | Divisor? |
+|---|---|---|
+| 1 | 0 | sim |
+| 2 | 1 | |
+| 3 | 2 | |
+| 4 | 1 | |
+| 5 | 0 | sim |
+
+Exatamente 2 divisores: **5 é primo**. A ideia do programa é **contar** os
+divisores de N com uma variável `cont`.
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int main(int argc, char** argv) {
+
+	int N, i, cont, R;
+
+	cout << "Verificador de numero primo" << endl;
+	cout << "Digite um numero natural: ";
+	cin >> N;
+
+	cont = 0;
+	for (i=1; i<=N; i++)
+	{
+		R = N%i;
+		if (R == 0)
+		{
+			cont++;
+		}
+	}
+
+	if (cont == 2)
+	{
+		cout << "Numero primo";
+	}
+	else
+	{
+		cout << "Numero nao primo";
+	}
+
+	return 0;
+}
+```
+
+## Atividade proposta
+
+a) Faça o **fluxograma** do programa que verifica se um número é primo;
+b) Faça o programa em C++ que verifica se um número é primo usando o comando
+   **`while`**.
+
+## Para treinar
+
+1. Leia um número N e imprima a soma $1 + 2 + 3 + \dots + N$.
+2. Imprima todos os números primos entre 1 e 100 (dica: um laço dentro do
+   outro).
+3. Leia um número inteiro e imprima quantos dígitos ele tem (dica: divida por
+   10 repetidamente).

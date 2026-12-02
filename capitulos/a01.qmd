@@ -1,0 +1,70 @@
+# Noções básicas de informática
+
+::: {.callout-note title="Nesta aula"}
+- Dados × informação;
+- Conversão de dados em informação;
+- Processamento de dados.
+:::
+
+## Dados × informação
+
+Quando um dado possui **significado, importância ou relevância**, pode-se dizer
+que ele é uma **informação**.
+
+| Dado | Informação |
+|---|---|
+| 102 | Temperatura de 102 °F |
+| 41 | Temperatura de 41 °C |
+
+O número `41`, sozinho, é apenas um dado. Quando sabemos que ele representa uma
+temperatura em graus Celsius, ele passa a ser uma informação.
+
+- A informação é a **compreensão** dos dados;
+- Sem dados e sem um processo de compreensão, não existe processamento mental;
+- Se não houver processamento, os dados não se transformam em informação e são
+  inúteis para quem os recebe.
+
+## Conversão de dados em informação
+
+Os sistemas de computação trabalham com **dados**. Eles permitem que uma grande
+quantidade de dados seja **coletada, processada, armazenada e distribuída**.
+
+Os principais processos que os sistemas de computação realizam para
+transformar dados em informação são:
+
+Contextualização
+: relacionar os dados coletados com outros já existentes.
+
+Categorização
+: separar os dados em categorias.
+
+Cálculo
+: análise matemática ou estatística dos dados.
+
+Correção
+: eliminar dados coletados de forma equivocada.
+
+Condensação
+: resumir os dados em uma forma concisa.
+
+## Processamento de dados
+
+A **Tecnologia da Informação (TI)** é formada por dispositivos que processam
+dados de forma precisa e rápida, facilitando alguma tarefa para o ser humano. O
+equipamento mais importante dessa tecnologia é o **computador**, e a
+**informática** estuda essa tecnologia.
+
+> **INFORMÁTICA = INFORmação + autoMÁTICA**
+
+Outra definição possível: *"Informática é o estudo do tratamento da informação,
+utilizando-se, como ferramenta básica, recursos dos sistemas de computação."*
+
+## Para treinar
+
+1. Dê três exemplos de **dados** do seu dia a dia e explique em que situação
+   cada um deles se torna uma **informação**.
+2. Um sensor de uma linha de produção registra o valor `85` a cada segundo.
+   Que informações adicionais são necessárias para que esse valor seja útil ao
+   operador da máquina?
+3. Para cada processo (contextualização, categorização, cálculo, correção e
+   condensação), dê um exemplo de aplicação em uma indústria.

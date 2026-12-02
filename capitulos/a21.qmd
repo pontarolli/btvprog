@@ -1,0 +1,245 @@
+# Funções e vetores
+
+::: {.callout-note title="Nesta aula"}
+- Funções que recebem e retornam vetores;
+- Operações com vetores usando funções.
+:::
+
+## Características das funções
+
+- Uma função recebe **uma ou mais** variáveis de entrada e retorna **apenas
+  uma** variável ao programa principal;
+- Funções são usadas quando **não** é preciso alterar os valores das variáveis
+  de entrada. A função `SOMA(A, B)`, por exemplo, apenas recebe A e B, sem
+  alterar seus valores.
+
+## Funções com vetores
+
+As funções podem trabalhar com vetores. Assim, é possível criar rotinas de
+**leitura**, **impressão** e **operações** com vetores, simplificando o programa
+principal.
+
+::: {.callout-important}
+É necessário incluir a biblioteca `<vector>`.
+:::
+
+### Função `LEIA`
+
+```cpp
+vector <float> LEIA(int N){
+
+	vector <float> A(N);
+	int i;
+
+	for(i=0; i<N; i++)
+	{
+		cout << "Digite elemento " << i << " : ";
+		cin >> A[i];
+	}
+	return A;
+}
+```
+
+- **Tipo da função**: `vector <float>` — a função retorna um vetor de reais;
+- **Identificador**: `LEIA`;
+- **Dado de entrada**: `int N`, a dimensão do vetor a ser criado;
+- **Dado de saída**: o vetor `A`, com N números reais.
+
+### Função `IMPRIME`
+
+```cpp
+int IMPRIME(vector <float> A, int N){
+
+	int i;
+
+	for(i=0; i<N; i++)
+	{
+		cout << "Elemento " << i << " : " << A[i] << endl;
+	}
+	return 0;
+}
+```
+
+- **Tipo da função**: `int`;
+- **Identificador**: `IMPRIME`;
+- **Dados de entrada**: o vetor `A` e sua dimensão `N`;
+- **Dado de saída**: `0` — esta função não gera nenhum dado de interesse para o
+  programa principal (veremos uma alternativa na próxima aula).
+
+### Usando as funções
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector <float> LEIA(int N){
+	vector <float> A(N);
+	int i;
+	for(i=0; i<N; i++)
+	{
+		cout << "Digite elemento " << i << " : ";
+		cin >> A[i];
+	}
+	return A;
+}
+
+int IMPRIME(vector <float> A, int N){
+	int i;
+	for(i=0; i<N; i++)
+	{
+		cout << "Elemento " << i << " : " << A[i] << endl;
+	}
+	return 0;
+}
+
+int main(int argc, char** argv) {
+
+	int D;
+	vector <float> V1;
+	vector <float> V2;
+
+	cout << "Digite a dimensao dos vetores: ";
+	cin >> D;
+
+	cout << endl << "Leitura do vetor 1: " << endl;
+	V1 = LEIA(D);
+
+	cout << endl << "Leitura do vetor 2: " << endl;
+	V2 = LEIA(D);
+
+	IMPRIME(V1, D);
+	IMPRIME(V2, D);
+
+	return 0;
+}
+```
+
+- A função `LEIA` é usada para ler **dois** vetores (V1 e V2), ambos de
+  dimensão D;
+- A função `IMPRIME` é usada para imprimir V1 e V2, um de cada vez.
+
+## Função `SOMA` de vetores
+
+Uma terceira função pode somar os vetores V1 e V2:
+
+- **Tipo da função**: `vector <float>`;
+- **Identificador**: `SOMA`;
+- **Dados de entrada**: os vetores `A` e `B` e a dimensão `N` de ambos;
+- **Dado de saída**: o vetor `R`, de dimensão N, com a soma de A e B elemento a
+  elemento.
+
+**Complete o programa**:
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector <float> LEIA(int N){
+	vector <float> A(N);
+	int i;
+	for(i=0; i<N; i++)
+	{
+		cout << "Digite elemento " << i << " : ";
+		cin >> A[i];
+	}
+	return A;
+}
+
+int IMPRIME(vector <float> A, int N){
+	int i;
+	for(i=0; i<N; i++)
+	{
+		cout << "Elemento " << i << " : " << A[i] << endl;
+	}
+	return 0;
+}
+
+// Preencha o programa para obter a funcao SOMA:
+vector <float> SOMA(______________A, ____________B, int N){
+
+	vector <float> R(N);
+	int i;
+
+	for(i=0; i<N; i++)
+	{
+		R[i] = ______________;
+	}
+	return ______;
+}
+
+// Preencha o programa principal que utiliza as funcoes declaradas:
+int main(int argc, char** argv) {
+
+	int D;
+	vector <_______> V1;
+	vector <_______> V2;
+	vector <_______> VR;
+
+	cout << "Digite a dimensao dos vetores: ";
+	cin >> D;
+
+	cout << endl << "Leitura do vetor 1: " << endl;
+	V1 = __________;
+
+	cout << endl << "Leitura do vetor 2: " << endl;
+	V2 = __________;
+
+	VR = ________________;
+
+	cout << endl << "Soma dos vetores: " << endl;
+	_______________;
+
+	return 0;
+}
+```
+
+::: {.callout-caution collapse="true" title="Ver uma solução"}
+```cpp
+vector <float> SOMA(vector <float> A, vector <float> B, int N){
+
+	vector <float> R(N);
+	int i;
+
+	for(i=0; i<N; i++)
+	{
+		R[i] = A[i] + B[i];
+	}
+	return R;
+}
+
+int main(int argc, char** argv) {
+
+	int D;
+	vector <float> V1;
+	vector <float> V2;
+	vector <float> VR;
+
+	cout << "Digite a dimensao dos vetores: ";
+	cin >> D;
+
+	cout << endl << "Leitura do vetor 1: " << endl;
+	V1 = LEIA(D);
+
+	cout << endl << "Leitura do vetor 2: " << endl;
+	V2 = LEIA(D);
+
+	VR = SOMA(V1, V2, D);
+
+	cout << endl << "Soma dos vetores: " << endl;
+	IMPRIME(VR, D);
+
+	return 0;
+}
+```
+:::
+
+## Para treinar
+
+1. Escreva uma função `float MEDIA(vector <float> A)` que retorna a média dos
+   elementos de um vetor (use `A.size()`).
+2. Escreva uma função `float MAIOR(vector <float> A)` que retorna o maior
+   elemento do vetor.
+3. Escreva uma função `vector <float> ESCALA(vector <float> A, float k)` que
+   retorna um novo vetor com cada elemento de A multiplicado por k.

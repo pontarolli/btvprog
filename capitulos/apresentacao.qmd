@@ -1,0 +1,70 @@
+# Apresentação da disciplina {.unnumbered}
+
+## Plano de ensino
+
+| Item | |
+|---|---|
+| Componente curricular | Programação (BTVPROG) |
+| Aulas semanais | 2 |
+| Aulas no ano | 80 |
+| Carga horária | 60 horas |
+
+### Ementa
+
+A disciplina aborda o desenvolvimento de habilidades de programação em
+linguagem de alto nível para aplicações industriais. Estuda as técnicas de
+elaboração de códigos utilizando algoritmos, fluxogramas e compiladores, e
+propicia conhecimentos de algoritmos de aplicações básicas de computação.
+
+### Objetivos
+
+- Conhecer conceitos básicos de informática;
+- Elaborar algoritmos e fluxogramas;
+- Utilizar softwares de linguagens de programação;
+- Conhecer técnicas de confecção de programas básicos de computação.
+
+### Conteúdo programático
+
+1. Informática básica;
+2. Algoritmos e fluxogramas;
+3. Estrutura de um programa em C/C++;
+4. Tipos de dados e variáveis;
+5. Comandos de entrada e saída de dados e comandos de decisão;
+6. Comandos de repetição/iteração;
+7. Vetores;
+8. Funções e procedimentos;
+9. Ponteiros (passagem por referência);
+10. Arquivos.
+
+## Metodologia e recursos
+
+- Aulas expositivas dialogadas, com apresentações disponibilizadas no
+  **Moodle**;
+- Trabalhos semanais sobre o conteúdo da aula;
+- Aulas práticas de programação no **Dev-C++**;
+- **SUAP** para acompanhamento de notas, faltas, informativos e convocações.
+
+## Avaliação
+
+Em cada bimestre há **uma prova** (P) e **N trabalhos** (atividades práticas de
+programação). A nota de trabalhos é a média aritmética:
+
+$$
+NT = \frac{T_1 + T_2 + \dots + T_N}{N}
+$$
+
+A nota do bimestre é:
+
+$$
+M = 0{,}7 \cdot P + 0{,}3 \cdot NT
+$$
+
+### Recuperações e exame final
+
+- **Recuperação contínua**: realizada durante as aulas.
+- **Recuperação paralela**: ofertada a quem não obteve nota igual ou superior a
+  6 no bimestre anterior. Inclui aulas de reforço, listas de exercícios e
+  avaliação, fora do horário regular. A nota da recuperação paralela
+  **substitui** a nota do bimestre.
+- **Exame final**: destinado a quem não obteve nota final igual ou superior a 6.
+  Aborda todo o conteúdo do curso, e sua nota substitui a nota final.

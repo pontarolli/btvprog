@@ -1,0 +1,132 @@
+# Fluxogramas
+
+::: {.callout-note title="Nesta aula"}
+- Algoritmos;
+- Representação de algoritmos;
+- Fluxograma com comandos sequenciais.
+:::
+
+## Algoritmos
+
+O algoritmo representa o **caminho de solução** de um problema. Elaborar um
+algoritmo é crucial para criar um programa de computador — e para resolver
+qualquer tipo de problema.
+
+Características de um algoritmo:
+
+- estabelece uma **sequência de regras**;
+- as regras devem ser executadas em uma **ordem preestabelecida**;
+- o conjunto de regras deve ser **finito** (ter um fim);
+- as regras devem ter **significado** e ser formalizadas segundo alguma
+  convenção (linguagem).
+
+Um algoritmo pode ser escrito de várias formas: em **fluxograma**, em uma
+**linguagem de programação de alto nível** (como C++) ou em **linguagem de
+máquina** (código binário, `1000100100011...`).
+
+## Fluxogramas
+
+Para ser útil, um algoritmo deve ser entendido **da mesma forma** por todas as
+pessoas que o utilizam. Por isso é preciso formalizá-lo, evitando
+ambiguidades. Começaremos representando algoritmos por **diagrama de blocos**,
+também chamado de **fluxograma**.
+
+> **Fluxograma**: representação gráfica, por símbolos especiais, da definição,
+> análise ou método de solução de um problema.
+
+### Fluxograma mínimo
+
+O menor fluxograma possível não executa absolutamente nada. Ainda assim, todo
+fluxograma deve ter um **início** e um **fim**. Os elementos são ligados por
+**setas**, que indicam o caminho a ser seguido.
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B([Fim])
+```
+
+### Símbolos
+
+Neste livro, os fluxogramas usam os seguintes símbolos:
+
+```{mermaid}
+flowchart LR
+  I([Início / Fim]) ~~~ E[/Entrada de dados/] ~~~ P[Operação / atribuição] ~~~ D{Decisão} ~~~ S[\Saída de dados\]
+```
+
+| Símbolo | Uso |
+|---|---|
+| Terminal (oval) | Início e fim do algoritmo |
+| Paralelogramo | **Entrada** de dados (leitura) |
+| Retângulo | **Operação**: cálculo, atribuição |
+| Losango | **Decisão** (próxima aula) |
+| Paralelogramo invertido | **Saída** de dados (impressão) |
+
+## Fluxograma com comandos sequenciais
+
+É um fluxograma que, a partir do Início, executa as instruções **sem nenhum
+desvio** até alcançar o Fim.
+
+**Exemplo**: faça um fluxograma para um programa que calcula a média (M) de
+quatro notas de um aluno (N1, N2, N3 e N4).
+
+```{mermaid}
+flowchart TD
+  A([Início]) --> B[/"N1, N2, N3, N4"/]
+  B --> C["M ← (N1 + N2 + N3 + N4)/4"]
+  C --> D[\"M"\]
+  D --> E([Fim])
+```
+
+- **Entrada de dados**: N1, N2, N3, N4;
+- **Operação**: cálculo da média;
+- **Saída de dados**: M.
+
+### Operadores aritméticos
+
+| Operador | Ação |
+|---|---|
+| `+` | Soma |
+| `-` | Subtração |
+| `*` | Multiplicação |
+| `/` | Divisão |
+| `%` | Resto da divisão entre dois números inteiros |
+
+A equação deve ser escrita **em uma linha**, usando parênteses para delimitar
+as operações. A média
+
+$$
+M = \frac{N1 + N2 + N3 + N4}{4}
+$$
+
+é escrita como `M ← (N1 + N2 + N3 + N4)/4`.
+
+::: {.callout-important title="Atribuição: ← e não ="}
+Na fórmula, o símbolo `=` indica que a variável M recebe o valor calculado
+pela expressão à direita. Mais adiante, porém, `=` será usado para
+**comparar** valores. Para evitar confusão, a **atribuição** é indicada pela
+seta `←`: `M ← (N1 + N2 + N3 + N4)/4` lê-se "M **recebe** (N1 + N2 + N3 + N4)/4".
+:::
+
+## Atividade proposta
+
+Faça o fluxograma de um programa que calcula a velocidade média de um veículo,
+em km/h, em uma rodovia:
+
+1. Leia a distância percorrida em metros (D) e o tempo para percorrê-la em
+   segundos (T);
+2. Calcule a velocidade média $V_m = 3{,}6 \cdot \dfrac{D}{T}$;
+3. Apresente a velocidade média (Vm);
+4. Responda:
+   a) Quais são as variáveis de entrada do algoritmo?
+   b) Qual é o parâmetro utilizado, e por que ele é necessário?
+   c) Qual é a variável de saída?
+
+## Para treinar
+
+1. Faça o fluxograma de um programa que lê uma medida em polegadas (P),
+   calcula o valor em centímetros ($C = 2{,}54 \cdot P$) e apresenta C.
+   Quais são a variável de entrada, o parâmetro e a variável de saída?
+2. Faça o fluxograma de um programa que lê as dimensões de um retângulo (base
+   B e altura H) e calcula sua área (A) e seu perímetro (P). Quais são as
+   variáveis de entrada e de saída? Há parâmetros?
