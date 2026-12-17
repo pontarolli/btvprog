@@ -33,39 +33,8 @@ fluxo de arquivo). Ela oferece três classes:
 O programa abaixo usa um procedimento `ESCREVE_ARQ`, sem dados de entrada,
 para manipular um arquivo de texto:
 
-```cpp
-#include <iostream>
-#include <fstream>
-using namespace std;
-
-void ESCREVE_ARQ()
-{
-	ofstream arquivo1;		// cria o objeto arquivo1
-
-	arquivo1.open("Teste1.txt");	// abre (ou cria) o arquivo
-
-	if (arquivo1)
-	{
-		cout << "Vamos imprimir" << endl;
-
-		arquivo1 << "BTVPROG - Aula Arquivos" << endl;
-
-		cout << "Impressao concluida" << endl;
-
-		arquivo1.close();	// fecha o arquivo
-	}
-	else
-	{
-		cout << "Erro ao abrir o arquivo";
-	}
-}
-
-int main(int argc, char** argv) {
-
-	ESCREVE_ARQ();
-
-	return 0;
-}
+```{.cpp filename="abrindo-um-arquivo.cpp"}
+{{< include ../programas/aula23/abrindo-um-arquivo.cpp >}}
 ```
 
 - A classe `ofstream` cria um **objeto** chamado `arquivo1`;
@@ -125,45 +94,8 @@ Por padrão, ao abrir o arquivo para escrita, o conteúdo anterior é **apagado*
 e substituído pelo novo. Para **acrescentar** o novo conteúdo ao final,
 mantendo o que já existia, use o modo `ios::app` (*append*):
 
-```cpp
-#include <iostream>
-#include <fstream>
-using namespace std;
-
-void ESCREVE_ARQ()
-{
-	ofstream arquivo1;
-	string nome;
-	float nota;
-
-	cout << "Nome: ";
-	cin >> nome;
-
-	cout << "Nota: ";
-	cin >> nota;
-
-	arquivo1.open("Teste1.txt", ios::app);
-
-	if (arquivo1)
-	{
-		arquivo1 << "Nome: " << nome << endl;
-		arquivo1 << "Nota: " << nota << endl;
-
-		cout << "Impressao concluida" << endl;
-		arquivo1.close();
-	}
-	else
-	{
-		cout << "Erro ao abrir o arquivo";
-	}
-}
-
-int main(int argc, char** argv) {
-
-	ESCREVE_ARQ();
-
-	return 0;
-}
+```{.cpp filename="substituir-ou-acrescentar.cpp"}
+{{< include ../programas/aula23/substituir-ou-acrescentar.cpp >}}
 ```
 
 Execute o programa várias vezes e abra o `Teste1.txt` na pasta do projeto: os

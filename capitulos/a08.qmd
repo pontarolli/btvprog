@@ -11,16 +11,8 @@
 
 Todo programa desta aula parte da seguinte estrutura:
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	// Espaco para a programacao!!!
-
-	return 0;	// Comando que finaliza o programa
-}
+```{.cpp filename="estrutura-basica.cpp"}
+{{< include ../programas/aula08/estrutura-basica.cpp >}}
 ```
 
 ## Impressão de frases
@@ -76,25 +68,8 @@ char rh;		// um unico caractere, ex.: '+' ou '-'
 O comando `cin >>` lê um valor digitado pelo usuário e o guarda na variável. O
 comando `cout <<` pode imprimir frases e variáveis em sequência.
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	string nome, time;
-
-	cout << "Digite seu nome: ";
-	cin >> nome;
-
-	cout << "Digite seu time: ";
-	cin >> time;
-
-	cout << "Seu nome eh " << nome << endl;
-	cout << "Seu time eh " << time << endl;
-
-	return 0;
-}
+```{.cpp filename="cin-cout.cpp"}
+{{< include ../programas/aula08/cin-cout.cpp >}}
 ```
 
 ### Lendo uma linha inteira
@@ -103,25 +78,8 @@ O `cin >>` lê apenas **até o primeiro espaço**. Se o usuário digitar
 `Real Madrid`, só `Real` será guardado. Para ler a linha inteira, use
 `getline`:
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	string nome, time;
-
-	cout << "Digite seu nome completo: ";
-	getline(cin, nome);
-
-	cout << "Digite seu time: ";
-	getline(cin, time);
-
-	cout << "Nome: " << nome << endl;
-	cout << "Time: " << time << endl;
-
-	return 0;
-}
+```{.cpp filename="getline.cpp"}
+{{< include ../programas/aula08/getline.cpp >}}
 ```
 
 ::: {.callout-warning}
@@ -145,36 +103,8 @@ printf("texto %especificador\n", variavel);	// impressao
 - No `printf`, o especificador marca a **posição** onde o valor da variável será
   impresso.
 
-```cpp
-#include <iostream>
-#include <cstdio>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	int nascimento;
-	float altura;
-	char tiposangue[3];
-	char rh;
-
-	printf("Ano de nascimento: ");
-	scanf("%d", &nascimento);
-
-	printf("Altura: ");
-	scanf("%f", &altura);
-
-	printf("Tipo sanguineo (A, B, AB ou O): ");
-	scanf("%s", tiposangue);	// vetor de char: sem &
-
-	printf("Fator RH (+ ou -): ");
-	scanf(" %c", &rh);	// o espaco antes de %c ignora o Enter anterior
-
-	printf("Nascimento: %d\n", nascimento);
-	printf("Altura: %.2f\n", altura);
-	printf("Sangue: %s%c\n", tiposangue, rh);
-
-	return 0;
-}
+```{.cpp filename="scanf-printf.cpp"}
+{{< include ../programas/aula08/scanf-printf.cpp >}}
 ```
 
 ::: {.callout-important}

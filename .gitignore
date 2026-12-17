@@ -2,3 +2,12 @@
 /_book/
 *.exe
 *.o
+
+# programas/: só os .cpp e o Dados.txt de exemplo são versionados; executáveis e
+# arquivos gerados ao rodar os programas nas aulas (Teste1.txt, Resultado.txt...) não
+/programas/**/*
+!/programas/**/
+!/programas/**/*.cpp
+!/programas/aula24/Dados.txt
+
+**/*.quarto_ipynb

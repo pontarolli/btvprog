@@ -1,0 +1,5 @@
+Fabricio	7.8	9.6
+Gabriela	7.4	7.1
+Humberto	5.1	6.5
+Rodrigo		3.6	8.5
+Valeria		7.4	4.5

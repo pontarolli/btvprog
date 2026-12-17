@@ -68,23 +68,8 @@ int main(int argc, char** argv) {
 ```
 
 ::: {.callout-caution collapse="true" title="Ver uma solução"}
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	int i;
-
-	i = 0;
-	while (i <= 500)
-	{
-		cout << i << endl;
-		i = i + 1;
-	}
-
-	return 0;
-}
+```{.cpp filename="variavel-de-controle.cpp"}
+{{< include ../programas/aula14/variavel-de-controle.cpp >}}
 ```
 :::
 
@@ -103,21 +88,8 @@ for (inicializacao; condicao; incremento)
 
 O exemplo 1 com `for`:
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	int i;
-
-	for (i = 0; i <= 500; i = i + 1)
-	{
-		cout << i << endl;
-	}
-
-	return 0;
-}
+```{.cpp filename="for.cpp"}
+{{< include ../programas/aula14/for.cpp >}}
 ```
 
 ### Exemplo 2: números pares

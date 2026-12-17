@@ -69,15 +69,8 @@ serão salvos.
 
 O Dev-C++ abre automaticamente o arquivo `main.cpp` com os comandos iniciais:
 
-```cpp
-#include <iostream>
-
-/* run this program using the console pauser or add your own getch,
-   system("pause") or input loop */
-
-int main(int argc, char** argv) {
-	return 0;
-}
+```{.cpp filename="modelo-dev-cpp.cpp"}
+{{< include ../programas/aula07/modelo-dev-cpp.cpp >}}
 ```
 
 ## Estrutura de um programa em C++
@@ -148,28 +141,8 @@ flowchart TD
   D --> E([Fim])
 ```
 
-```cpp
-#include <iostream>
-
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	float pol, mm;		// declaracao de variaveis
-
-	/* Interacao para receber dados do usuario */
-	cout << "Digite o comprimento em polegadas: ";
-	cin >> pol;
-
-	mm = 25.40*pol;		// Operacao
-
-	/* Interacao para imprimir o resultado para o usuario */
-	cout << "Comprimento em milimetros: ";
-	cout << mm << endl;
-
-	system("Pause");
-	return 0;
-}
+```{.cpp filename="polegadas.cpp"}
+{{< include ../programas/aula07/polegadas.cpp >}}
 ```
 
 ::: {.callout-note title="Sobre o system(\"Pause\")"}

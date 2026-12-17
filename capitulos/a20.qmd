@@ -61,40 +61,8 @@ int main(int argc, char** argv) {
 - `MULTIPLICA` calcula `x * y` e devolve o valor para a variável `m`;
 - As funções **não alteram** os valores de `x` e `y`.
 
-```cpp
-#include <iostream>
-using namespace std;
-
-float SOMA (float A, float B){
-	float S;
-	S = A + B;
-	return S;
-}
-
-float MULTIPLICA (float A, float B){
-	float P;
-	P = A*B;
-	return P;
-}
-
-int main(int argc, char** argv) {
-
-	float x, y, s, m;
-
-	cout << "Valor do numero x: ";
-	cin >> x;
-
-	cout << "Valor do numero y: ";
-	cin >> y;
-
-	s = SOMA(x,y);
-	m = MULTIPLICA(x,y);
-
-	cout << "x+y = " << s << endl;
-	cout << "x*y = " << m << endl;
-
-	return 0;
-}
+```{.cpp filename="soma-e-multiplica.cpp"}
+{{< include ../programas/aula20/soma-e-multiplica.cpp >}}
 ```
 
 ::: {.callout-note}
@@ -170,49 +138,8 @@ int main(int argc, char** argv) {
 ```
 
 ::: {.callout-caution collapse="true" title="Ver uma solução"}
-```cpp
-#include <iostream>
-using namespace std;
-
-float R_serie(float R1, float R2){
-	float Req;
-	Req = R1 + R2;
-	return Req;
-}
-
-float R_paralelo(float R1, float R2){
-	float Req;
-	Req = (R1*R2)/(R1+R2);
-	return Req;
-}
-
-int main(int argc, char** argv) {
-
-	float r1, r2, R;
-	string config;
-
-	cout << "Configuracao dos resistores (S ou P): ";
-	cin >> config;
-
-	cout << "Valor do resistor 1: ";
-	cin >> r1;
-
-	cout << "Valor do resistor 2: ";
-	cin >> r2;
-
-	if (config == "S")
-	{
-		R = R_serie(r1,r2);
-	}
-	if (config == "P")
-	{
-		R = R_paralelo(r1,r2);
-	}
-
-	cout << "Resistencia equivalente: " << R << endl;
-
-	return 0;
-}
+```{.cpp filename="resistencia-equivalente.cpp"}
+{{< include ../programas/aula20/resistencia-equivalente.cpp >}}
 ```
 :::
 

@@ -46,49 +46,8 @@ Note que **não há** `return` no final.
 O procedimento é descrito **antes** do programa principal, assim como as
 funções.
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-vector <float> LEIA(int N){
-
-	vector <float> A(N);
-	int i;
-
-	for(i=0; i<N; i++)
-	{
-		cout << "Digite elemento " << i << " : ";
-		cin >> A[i];
-	}
-	return A;
-}
-
-void IMPRIME(vector <float> A, int N){
-
-	int i;
-	for (i=0; i<N; i++)
-	{
-		cout << "Elemento " << i << " : " << A[i] << endl;
-	}
-}
-
-int main(int argc, char** argv) {
-
-	int D;
-	vector <float> V1;
-
-	cout << "Digite a dimensao do vetor: ";
-	cin >> D;
-
-	cout << endl << "Leitura do vetor 1: " << endl;
-	V1 = LEIA(D);
-
-	cout << endl << "Impressao do vetor 1: " << endl;
-	IMPRIME(V1, D);
-
-	return 0;
-}
+```{.cpp filename="leitura-e-impressao.cpp"}
+{{< include ../programas/aula22/leitura-e-impressao.cpp >}}
 ```
 
 ## Passagem por referência: `&`
@@ -127,62 +86,8 @@ O programa pede a dimensão do vetor; uma função lê o vetor V1, que é impres
 por um procedimento; V1 é modificado pelo procedimento `MODIFICA` e impresso
 de novo.
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-vector <float> LEIA(int N){
-	vector <float> A(N);
-	int i;
-	for(i=0; i<N; i++)
-	{
-		cout << "Digite elemento " << i << " : ";
-		cin >> A[i];
-	}
-	return A;
-}
-
-void IMPRIME(vector <float> A, int N){
-	int i;
-	for (i=0; i<N; i++)
-	{
-		cout << "Elemento " << i << " : " << A[i] << endl;
-	}
-}
-
-void MODIFICA(vector <float> &B){
-	int i, N;
-	N = B.size();
-	for(i=0; i<N; i++)
-	{
-		cout << "Digite elemento " << i << " : ";
-		cin >> B[i];
-	}
-}
-
-int main(int argc, char** argv) {
-
-	int D;
-	vector <float> V1;
-
-	cout << "Digite a dimensao do vetor: ";
-	cin >> D;
-
-	cout << endl << "Leitura do vetor 1: " << endl;
-	V1 = LEIA(D);
-
-	cout << endl << "Impressao do vetor 1: " << endl;
-	IMPRIME(V1, D);
-
-	cout << endl << "Modifique o vetor 1: " << endl;
-	MODIFICA(V1);
-
-	cout << endl << "Impressao do vetor 1 modificado: " << endl;
-	IMPRIME(V1, D);
-
-	return 0;
-}
+```{.cpp filename="modificando-um-vetor.cpp"}
+{{< include ../programas/aula22/modificando-um-vetor.cpp >}}
 ```
 
 ## Exemplo 3: e sem o `&`?
@@ -198,72 +103,8 @@ Também é possível **declarar** as funções e procedimentos (apenas a primeir
 linha, terminada em `;`) antes do `main` e **descrevê-los** depois dele. Isso
 deixa o programa principal logo no início do arquivo:
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-// Declaracao dos PROCEDIMENTOS de leitura e impressao
-void LEIA(vector <float> &A, int N);
-void IMPRIME(vector <float> A, int N);
-
-// Declaracao da FUNCAO que soma os vetores
-vector <float> SOMA(vector <float> A, vector <float> B, int N);
-
-int main(int argc, char** argv) {
-
-	int D;
-	vector <float> V1, V2, VR;
-
-	cout << "Digite a dimensao dos vetores: ";
-	cin >> D;
-	V1.resize(D);
-	V2.resize(D);
-	VR.resize(D);
-
-	cout << endl << "Leitura do vetor 1: " << endl;
-	LEIA(V1, D);
-
-	cout << endl << "Leitura do vetor 2: " << endl;
-	LEIA(V2, D);
-
-	VR = SOMA(V1, V2, D);
-
-	cout << endl << "Soma dos vetores: " << endl;
-	IMPRIME(VR, D);
-
-	return 0;
-}
-
-void LEIA(vector <float> &A, int N)
-{
-	int i;
-	for (i=0; i<N; i++)
-	{
-		cout << "Digite o elemento " << i << " : ";
-		cin >> A[i];
-	}
-}
-
-void IMPRIME(vector <float> A, int N)
-{
-	int i;
-	for(i=0; i<N; i++)
-	{
-		cout << "Elemento " << i << " : " << A[i] << endl;
-	}
-}
-
-vector <float> SOMA(vector <float> A, vector <float> B, int N){
-
-	vector <float> R(N);
-	int i;
-	for(i=0; i<N; i++)
-	{
-		R[i] = A[i] + B[i];
-	}
-	return R;
-}
+```{.cpp filename="declarar-antes-descrever-depois.cpp"}
+{{< include ../programas/aula22/declarar-antes-descrever-depois.cpp >}}
 ```
 
 Repare que, aqui, `LEIA` virou um **procedimento** que preenche o vetor

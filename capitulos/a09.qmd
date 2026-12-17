@@ -19,27 +19,8 @@ divisão**, que não existe na matemática escolar.
 | `/` | Divisão |
 | `%` | Resto da divisão entre dois números **inteiros** |
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	int a, b;
-
-	cout << "Digite a: ";
-	cin >> a;
-	cout << "Digite b: ";
-	cin >> b;
-
-	cout << "a + b = " << a + b << endl;
-	cout << "a - b = " << a - b << endl;
-	cout << "a * b = " << a * b << endl;
-	cout << "a / b = " << a / b << endl;	// divisao inteira!
-	cout << "a % b = " << a % b << endl;	// resto da divisao
-
-	return 0;
-}
+```{.cpp filename="operadores-aritmeticos.cpp"}
+{{< include ../programas/aula09/operadores-aritmeticos.cpp >}}
 ```
 
 ::: {.callout-warning title="Cuidado com a divisão"}
@@ -72,22 +53,8 @@ curso, usamos a biblioteca `<cmath>`:
 | Seno, cosseno, tangente | `sin(x)`, `cos(x)`, `tan(x)` | Ângulo `x` em **radianos** |
 | Módulo | `fabs(x)` | Valor absoluto $|x|$ |
 
-```cpp
-#include <iostream>
-#include <cmath>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	float x = 7.6;
-
-	cout << "pow(2, 10) = " << pow(2, 10) << endl;
-	cout << "sqrt(81) = " << sqrt(81) << endl;
-	cout << "floor(7.6) = " << floor(x) << endl;	// arredonda para baixo
-	cout << "ceil(7.6) = " << ceil(x) << endl;	// arredonda para cima
-
-	return 0;
-}
+```{.cpp filename="funcoes-matematicas.cpp"}
+{{< include ../programas/aula09/funcoes-matematicas.cpp >}}
 ```
 
 ### Exemplo: seno e cosseno
@@ -95,29 +62,8 @@ int main(int argc, char** argv) {
 As funções trigonométricas recebem o ângulo em **radianos**. Para converter de
 graus: $\text{rad} = \dfrac{\text{graus} \cdot \pi}{180}$.
 
-```cpp
-#include <iostream>
-#include <cmath>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	float ang_graus, ang_rad, pi, cosseno, seno;
-
-	cout << "Digite um angulo em graus: ";
-	cin >> ang_graus;
-
-	pi = 3.1415926535897;
-	ang_rad = (ang_graus*pi)/180;
-
-	cosseno = cos(ang_rad);
-	seno = sin(ang_rad);
-
-	cout << "Cosseno de " << ang_graus << " eh " << cosseno << endl;
-	cout << "Seno de " << ang_graus << " eh " << seno << endl;
-
-	return 0;
-}
+```{.cpp filename="seno-cosseno.cpp"}
+{{< include ../programas/aula09/seno-cosseno.cpp >}}
 ```
 
 ## Exemplo: média de quatro notas
@@ -161,29 +107,8 @@ int main(int argc, char** argv) {
 ```
 
 ::: {.callout-caution collapse="true" title="Ver uma solução"}
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	float N1, N2, N3, N4, M;
-
-	cout << "Digite a nota 1 do aluno: ";
-	cin >> N1;
-	cout << "Digite a nota 2 do aluno: ";
-	cin >> N2;
-	cout << "Digite a nota 3 do aluno: ";
-	cin >> N3;
-	cout << "Digite a nota 4 do aluno: ";
-	cin >> N4;
-
-	M = (N1 + N2 + N3 + N4)/4;
-
-	cout << "Media do aluno = " << M << endl;
-
-	return 0;
-}
+```{.cpp filename="media-quatro-notas.cpp"}
+{{< include ../programas/aula09/media-quatro-notas.cpp >}}
 ```
 Repare nos **parênteses**: sem eles, `N1 + N2 + N3 + N4/4` dividiria apenas
 `N4` por 4.

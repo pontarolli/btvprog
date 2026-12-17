@@ -47,53 +47,8 @@ for (i=0; i<placa.size(); i++)
 Como todos os vetores do radar têm o mesmo tamanho N, aplicar `size()` a
 qualquer um deles funcionaria.
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	int N;
-	cout << "Digite a quantidade de veiculos: ";
-	cin >> N;
-
-	vector <string> placa(N);
-	vector <float> T(N);
-	vector <float> Vm(N);
-	vector <string> status(N);
-
-	float D, Vmax;
-	D = 1000;
-	Vmax = 80;
-
-	int i;
-	for (i=0; i<placa.size(); i++)
-	{
-		cout << "Digite a placa: ";
-		cin >> placa[i];
-		cout << "Digite o tempo: ";
-		cin >> T[i];
-
-		Vm[i] = 3.6*D/T[i];
-		if (Vm[i] > Vmax)
-		{
-			status[i] = "Multa";
-		}
-		else
-		{
-			status[i] = "OK";
-		}
-	}
-
-	int j;
-	for (j=0; j<placa.size(); j++)
-	{
-		cout << "Carro placa: " << placa[j] << " Vm = " << Vm[j] << ", " << status[j] << endl;
-	}
-
-	return 0;
-}
+```{.cpp filename="size.cpp"}
+{{< include ../programas/aula17/size.cpp >}}
 ```
 
 ## Método `resize()`
@@ -183,67 +138,8 @@ Com ele, o programa pode receber dados de **quantos veículos forem
 necessários**, sem saber a quantidade de antemão. Usamos variáveis
 **auxiliares** para ler cada carro e depois as inserimos nos vetores:
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	vector <string> placa;
-	vector <string> status;
-	vector <float> T;
-	vector <float> Vm;
-	float D, Vmax;
-	int j;
-
-	D = 1000;
-	Vmax = 80;
-
-	// variaveis auxiliares
-	string P, st;
-	float Tempo, Vmedia;
-
-	cout << "Digite a placa (digite fim para finalizar): ";
-	cin >> P;
-
-	while (P != "fim")
-	{
-		cout << "Digite o tempo: ";
-		cin >> Tempo;
-
-		Vmedia = 3.6*D/Tempo;
-
-		if (Vmedia > Vmax)
-		{
-			st = "Multa";
-		}
-		else
-		{
-			st = "OK";
-		}
-
-		placa.push_back(P);
-		T.push_back(Tempo);
-		Vm.push_back(Vmedia);
-		status.push_back(st);
-
-		cout << "Digite a placa (digite fim para finalizar): ";
-		cin >> P;
-	}
-
-	cout << endl << "Numero de veiculos: " << placa.size() << endl;
-	cout << endl << "Dados dos veiculos: " << endl;
-
-	for (j=0; j<placa.size(); j++)
-	{
-		cout << "Carro placa: " << placa[j];
-		cout << ", Vm = " << Vm[j] << ", ";
-		cout << status[j] << endl;
-	}
-
-	return 0;
-}
+```{.cpp filename="push-back.cpp"}
+{{< include ../programas/aula17/push-back.cpp >}}
 ```
 
 ## Resumo dos métodos

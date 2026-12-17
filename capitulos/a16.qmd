@@ -35,42 +35,8 @@ Feito assim, o programa é executado uma única vez, para um só carro. Para que
 se repita para mais carros, colocamos o algoritmo dentro de um `for`. Exemplo,
 para 5 carros:
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	string placa;
-	float T;
-	float Vm;
-	string status;
-	float D, Vmax;
-	D = 1000;
-	Vmax = 80;
-
-	int i;
-	for (i=0; i<5; i++)
-	{
-		cout << "Digite a placa: ";
-		cin >> placa;
-		cout << "Digite o tempo: ";
-		cin >> T;
-
-		Vm = 3.6*D/T;
-		if (Vm > Vmax)
-		{
-			status = "Multa";
-		}
-		else
-		{
-			status = "OK";
-		}
-	}
-	cout << "Carro placa: " << placa << " Vm = " << Vm << ", " << status << endl;
-
-	return 0;
-}
+```{.cpp filename="radar.cpp"}
+{{< include ../programas/aula16/radar.cpp >}}
 ```
 
 Repare que, depois de digitadas todas as placas e tempos, o programa só mostra
@@ -180,53 +146,8 @@ A resolução tem os seguintes passos:
 3. Preencher o vetor `status` de acordo com `Vm[i]` em cada posição;
 4. Imprimir os dados de todos os carros.
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	vector <string> placa(5);
-	vector <string> status(5);
-	vector <float> T(5);
-	vector <float> Vm(5);
-
-	float D, Vmax;
-	int i, j;
-
-	D = 1000;
-	Vmax = 80;
-
-	for (i=0; i<5; i++)
-	{
-		cout << "Digite a placa: ";
-		cin >> placa[i];
-		cout << "Digite o tempo: ";
-		cin >> T[i];
-
-		Vm[i] = 3.6*D/T[i];
-
-		if (Vm[i] > Vmax)
-		{
-			status[i] = "Multa";
-		}
-		else
-		{
-			status[i] = "OK";
-		}
-	}
-
-	cout << endl << "Dados dos veiculos: " << endl;
-	for (j=0; j<5; j++)
-	{
-		cout << "Carro placa: " << placa[j];
-		cout << ", Vm = " << Vm[j] << ", ";
-		cout << status[j] << endl;
-	}
-
-	return 0;
-}
+```{.cpp filename="radar-com-vetores.cpp"}
+{{< include ../programas/aula16/radar-com-vetores.cpp >}}
 ```
 
 Com os vetores preenchidos, é possível obter os dados de **qualquer** carro.

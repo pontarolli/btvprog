@@ -54,41 +54,8 @@ $$
 Com o que aprendemos até aqui, precisaríamos de **três** laços para calcular
 três fatoriais: `fat1` (de n), `fat2` (de p) e `fat3` (de n − p).
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main(int argc, char** argv) {
-
-	double fat1, fat2, fat3, n, p, i, C;
-
-	cout << "Digite o numero de sabores de pizza: ";
-	cin >> n;
-
-	cout << "Digite a quantidade de sabores na sua pizza: ";
-	cin >> p;
-
-	fat1 = 1;
-	for (i=1; i<=n; i++)
-	{
-		fat1 = fat1*i;
-	}
-	fat2 = 1;
-	for (i=1; i<=p; i++)
-	{
-		fat2 = fat2*i;
-	}
-	fat3 = 1;
-	for (i=1; i<=n-p; i++)
-	{
-		fat3 = fat3*i;
-	}
-
-	C = fat1/(fat2*fat3);
-
-	cout << "Combinacoes possiveis: " << C << endl;
-	return 0;
-}
+```{.cpp filename="sem-funcoes.cpp"}
+{{< include ../programas/aula19/sem-funcoes.cpp >}}
 ```
 
 O mesmo trecho de código aparece três vezes, mudando apenas o número. Isso é
@@ -140,32 +107,8 @@ double Fatorial(double A) {
 Para ser usada no programa principal, a função deve ser descrita **antes** do
 `int main`:
 
-```cpp
-#include <iostream>
-using namespace std;
-
-double Fatorial(double A) {	// 1. descricao da funcao
-	double fat, i;
-	fat = 1;
-	for (i=1; i<=A; i++)
-	{
-		fat = fat*i;
-	}
-	return fat;
-}
-
-int main(int argc, char** argv) {	// 2. programa principal
-
-	double F, n;
-
-	cout << "Digite um numero: ";
-	cin >> n;
-
-	F = Fatorial(n);
-
-	cout << n << "! = " << F << endl;
-	return 0;
-}
+```{.cpp filename="onde-colocar-a-funcao.cpp"}
+{{< include ../programas/aula19/onde-colocar-a-funcao.cpp >}}
 ```
 
 ### Como a chamada funciona
@@ -193,38 +136,8 @@ $$
 C = \frac{\text{Fatorial}(n)}{\text{Fatorial}(p) \times \text{Fatorial}(n-p)} = \frac{120}{2 \times 6} = 10
 $$
 
-```cpp
-#include <iostream>
-using namespace std;
-
-double Fatorial(double A) {
-
-	double fat, i;
-
-	fat = 1;
-	for (i=1; i<=A; i++)
-	{
-		fat = fat*i;
-	}
-
-	return fat;
-}
-
-int main(int argc, char** argv) {
-
-	double C, n, p;
-
-	cout << "Digite n: ";
-	cin >> n;
-
-	cout << "Digite p: ";
-	cin >> p;
-
-	C = Fatorial(n)/(Fatorial(p)*Fatorial(n-p));
-
-	cout << "Combinacoes possiveis: " << C << endl;
-	return 0;
-}
+```{.cpp filename="combinacao-fatorial.cpp"}
+{{< include ../programas/aula19/combinacao-fatorial.cpp >}}
 ```
 
 ## Atividade proposta
