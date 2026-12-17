@@ -53,6 +53,7 @@ book:
         - capitulos/a23.qmd
         - capitulos/a24.qmd
   appendices:
+    - capitulos/ppc.qmd
     - capitulos/referencia.qmd
     - capitulos/referencias.qmd
 

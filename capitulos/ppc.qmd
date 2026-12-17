@@ -1,0 +1,78 @@
+# Plano do componente curricular (PPC) {#sec-ppc}
+
+Texto do componente **Programação** no *Projeto Pedagógico do Curso Técnico
+em Automação Industrial Integrado ao Ensino Médio* do IFSP Câmpus Boituva
+(pp. 85–86), convertido para o formato deste livro.
+
+## 1. Identificação
+
+| | |
+|---|---|
+| **Câmpus** | Boituva (BTV) |
+| **Curso** | Técnico em Automação Industrial Integrado ao Ensino Médio |
+| **Componente curricular** | Programação |
+| **Tipo** | Obrigatório/Técnica |
+| **Núcleo** | NET |
+| **Ano** | 1º |
+| **Sigla** | BTVPROG |
+| **Nº de aulas semanais** | 2 |
+| **Total de aulas** | 80 |
+| **C.H. presencial** | 60 h |
+| **Total de horas** | 60 h |
+| **Quantidade de docentes** | 2 (integral) |
+| **Carga horária prevista em laboratório** | 60 h |
+
+## 2. Conhecimentos essenciais do currículo de referência
+
+- Informática básica; lógica de programação e algoritmos; linguagem de
+  Programação.
+
+## 3. Ementa
+
+A disciplina aborda o desenvolvimento de habilidades de programação em
+linguagem de alto nível para aplicações industriais. Estuda as técnicas de
+elaboração de códigos utilizando algoritmos, fluxogramas e compiladores.
+Propicia conhecimentos de algoritmos de aplicações básicas de computação.
+
+## 4. Objetivos
+
+- Conhecer conceitos básicos de informática;
+- Elaborar algoritmos e fluxogramas;
+- Utilizar softwares de linguagens de programação;
+- Conhecer técnicas de confecção de programas básicos de computação;
+
+## 5. Conteúdo programático
+
+- Informática básica;
+- Algoritmos e fluxogramas;
+- Estrutura de um programa em C/C++.
+- Tipos de dados, variáveis.
+- Comandos de entrada e saída.
+- Comandos de decisão e repetição.
+- Vetores, funções, registros e uniões.
+- Classes: atributos e métodos, e objetos.
+- Uso das portas paralela e serial.
+- Ponteiros.
+- Arquivos.
+
+## 6. Bibliografia básica
+
+- BACKES, André. **Linguagem C**: completa e descomplicada. 2. ed. São
+  Paulo: GEN LTC, 2018.
+- MIZRAHI, Victorine Viviane. **Treinamento em linguagem C**. 2. ed. São
+  Paulo: Pearson Prentice Hall, 2008.
+
+## 7. Bibliografia complementar
+
+- MIZRAHI, Victorine Viviane. **Treinamento em linguagem C++**: módulo 1.
+  São Paulo: Pearson Education do Brasil, 2006.
+- FEOFILOFF, Paulo. **Algoritmos em linguagem C**. Rio de Janeiro: Elsevier,
+  2009. 208 p. ISBN 9788535232493.
+- SCHILDT, Herbert. **C**: completo e total. 3. ed., rev. atual. São Paulo:
+  Pearson Prentice Hall, c1997. 827 p. ISBN 9788534605953.
+
+::: {.callout-note}
+No texto original do PPC, o Mizrahi C++ aparece duas vezes, o nome do
+Feofiloff está grafado "Pfeofiloff" e a entrada do Schildt está quebrada
+(parte dela ficou colada ao fim da anterior). Aqui as três estão corrigidas.
+:::
